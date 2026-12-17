@@ -1,0 +1,76 @@
+## The problem
+
+A payment service has to decide for every transaction: let it through, ask the client to confirm, or block it. The hackathon data had no labels at all: 454,883 transactions in stage 1, 98,470 in stage 2 and ten complaint texts. Fraud also rarely looks like one strange payment. It comes in series and moves through networks of accounts, while a single large amount is usually an ordinary purchase.
+
+## Goal
+
+Give every operation a Risk Score from 0 to 100 and one of three risk levels, produce the final CSV in the format `transaction_id,is_fraud`, and keep every decision explainable — to an analyst in the dashboard and to the client in a notification.
+
+## My role
+
+<Role />
+
+## Tech stack
+
+<Stack />
+
+## Architecture
+
+The backend is a FastAPI application split into services that run as a pipeline:
+
+1. `data_loader` checks the columns, handles aliases such as `sender_id` / `receiver_id`, dates, gaps and duplicates.
+2. `feature_engineering` builds a client profile (median and MAD of the log amount, 95th percentile, share of night operations) and velocity windows of 1 hour, 24 hours and 7 days.
+3. `graph_analysis` builds the transfer graph with NetworkX and looks for cash-out networks.
+4. `risk_scoring` runs Isolation Forest (150 trees, 37 features), combines 19 weighted signals into the score and spreads risk across episodes within ±3 hours.
+5. `ai_service` asks an OpenAI-compatible API for explanations, with a cache, retries and a local fallback.
+
+The React interface (Vite, Recharts, d3-force) is served by the same backend. Click notifications travel from the backend to the browser over Server-Sent Events. A notebook, `solution.ipynb`, reproduces the final CSV byte for byte.
+
+## Main features
+
+<Features />
+
+## Technical challenges
+
+- **No labels, so no metric.** The official F2 is calculated by the organisers. As a proxy we used 26 operations from 10 complaints found by manual investigation. They are kept out of the algorithm and only show whether known episodes are caught.
+- **Transfers of ordinary amounts.** A transfer of a normal sum to a "drop" account is invisible to behaviour rules. The network detector finds it by structure: victim → drop → collector → shell merchant.
+- **Time windows on 455 thousand rows.** A window key overflowed 2⁵³ and shifted some windows by up to ±4 seconds. The key was rebuilt and the windows were checked against a brute-force calculation on 3,000 random rows.
+- **AI that invents numbers.** A model can put a made-up amount into an explanation. Every number in an AI answer is compared with the facts of the operation; if one does not match, the local explanation is used instead.
+- **Fields that appear only in stage 2.** On a simulated stage 2 the "new device" signal fired 8,773 times for nothing. Now a value counts as new only when the client already has at least three past records for that field.
+
+## Decisions
+
+- **The AI explains, the model decides.** The AI cannot change the Risk Score or the level. This keeps the result reproducible.
+- **One weak signal is not fraud.** If only one strong signal fires, the score is multiplied by 0.6: a large amount alone proves nothing.
+- **Confirm instead of block.** A transfer to a recipient outside a network goes to SMS confirmation, because people do send money to relatives.
+- **Thresholds are settings.** The levels switch at 30 and 50 by default and can be changed in the interface with an instant recount.
+- **Plain CSS in the interface.** Design tokens for both themes live in one stylesheet; effects such as Number Ticker, Border Beam and Spotlight Card are rebuilt in CSS and React without extra libraries.
+
+## Screenshots
+
+<Gallery />
+
+## Results and testing
+
+Three different things are shown separately here: what the data run produced, what the technical tests check, and what is known about the quality of the classification.
+
+<Results />
+
+The notebook was run twice and its CSV matches the backend's by SHA-256. A clean install in a new virtual environment starts the analysis by itself and passes the same checks.
+
+## Current status
+
+<Status />
+
+## What's next
+
+These are open questions rather than promises:
+
+- The real F2 is still unknown. The blocking threshold should be tuned on the leaderboard.
+- The weights of the signals were chosen by judgement. Ablation shows that each one helps, not that it is optimal.
+- Signals based on log fields were tested only on a synthetic simulation, because stage 1 data has no such fields.
+- Client profiles are built over the whole period. This is batch scoring, not online scoring.
+
+## Links
+
+<Links />

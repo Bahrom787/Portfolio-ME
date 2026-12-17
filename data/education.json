@@ -1,0 +1,13 @@
+[
+  {
+    "id": "proweb-frontend",
+    "date": "",
+    "title": { "en": "Frontend development", "ru": "Frontend-разработка", "uz": "Frontend dasturlash" },
+    "place": { "en": "PROWEB", "ru": "PROWEB", "uz": "PROWEB" },
+    "description": {
+      "en": "Studying frontend development: HTML5, CSS3, JavaScript, React, Bootstrap, Git and Figma.",
+      "ru": "Изучаю frontend-разработку: HTML5, CSS3, JavaScript, React, Bootstrap, Git и Figma.",
+      "uz": "Frontend dasturlashni oʻrganyapman: HTML5, CSS3, JavaScript, React, Bootstrap, Git va Figma."
+    }
+  }
+]

@@ -1,0 +1,68 @@
+## The problem
+
+Russian-language material about karate on the internet is fragmentary. Legends are retold as facts, the same kata is spelled five different ways, and sources are rarely given. A student who wants to understand where a technique or a tradition comes from has nothing reliable to read every day.
+
+## Goal
+
+A library of two styles of Japanese karate, Shotokan (松濤館) and Kyokushinkai (極真会), built for daily reading. Reliability comes first: every statement links to a source, and legends and disputed facts are marked. There is deliberately no registration, ratings, tests, games, AI or social features.
+
+## My role
+
+<Role />
+
+## Tech stack
+
+<Stack />
+
+## Architecture
+
+The site is a fully static export of a Next.js App Router application.
+
+- **Content** is MDX: `content/<section>/<slug>.mdx`, with an `_index.mdx` introduction for each section. Articles are compiled at build time.
+- **Reference data** is JSON: the dictionary in `data/terminology/*.json` and the events in `data/timeline.json`.
+- **Search** is Pagefind. Its index is built from the finished HTML pages after the build and runs entirely in the browser.
+- **Offline** reading is handled by a service worker that caches visited pages and saved favourites.
+- **Checks** are scripts: content validation, a broken-link checker, a registry of materials and a font subset builder.
+
+## Main features
+
+<Features />
+
+## The idea of the encyclopedia
+
+The content is organised the way a student meets the subject: general history, then each style, then the catalogue of kata with bunkai, kihon, kumite and stances, followed by masters, belts, philosophy, organisations and competition rules. Historical material sits in its own archive and library sections. Japanese terms are written with their characters and collected in a dictionary, so a reader sees 型 and "kata" side by side and can find either.
+
+## Technical challenges
+
+- **Japanese fonts.** Loading Japanese fonts the usual way added about 200 KB of blocking CSS. A script now builds subsets with only the characters that are actually used on the site.
+- **One name, many spellings.** Шотокан, Сётокан, Shotokan and 松濤館 are the same word. Search uses a table of synonyms so that any spelling finds the article.
+- **Keeping facts honest at scale.** Every article has a status — verified, partially verified or draft — and a generated registry counts articles and sources per section. Callouts mark a legend, a disputed fact or a statement that still needs checking.
+- **Links in 400 articles.** A link checker runs after the build and reports broken internal links and anchors.
+
+## Decisions
+
+- **Static and light.** No heavy client libraries; only small components are interactive. WebGL backgrounds and glass libraries were considered and replaced with a tiny canvas gradient and CSS, to keep Lighthouse performance high.
+- **Images only with a clear licence.** Public domain or free licences, with author and source. Copyrighted book texts, covers and photos are not published.
+- **Reading comes first.** A line of about 68 characters, adjustable type, a light "washi paper" theme and a dark one, and print styles that keep the source links.
+
+## Screenshots
+
+<Gallery />
+
+## Results and testing
+
+<Results />
+
+## Current status
+
+<Status />
+
+## What's next
+
+- Bring the articles marked "partially verified" to "verified".
+- Add images: the lists of what is needed are in `docs/images-todo`.
+- Publish the site and set its real address in place of the placeholder.
+
+## Links
+
+<Links />

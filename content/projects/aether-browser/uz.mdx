@@ -1,0 +1,71 @@
+## Muammo
+
+Koʻpchilik brauzerlarda interfeys oʻzgarmas. Mavzuni almashtirish mumkin, lekin vkladkalar joyini, koʻrinadigan panellar miqdorini yoki boshlangʻich sahifa tarkibini emas. Chuqurroq oʻzgarishlar kengaytmalar yoki keyingi yangilanishda buziladigan aylanma usullarni talab qiladi.
+
+## Maqsad
+
+Windows va macOS uchun Electron va Chromium asosida shunday desktop brauzer yaratishki, unda joylashuv, koʻrinish va interfeys rejimlari oddiy sozlamalar boʻlsin — Chromium veb-sahifalarga beradigan himoyani esa hech qachon oʻchirmaslik.
+
+## Mening rolim
+
+<Role />
+
+## Texnologik stek
+
+<Stack />
+
+## Arxitektura
+
+Kod Electron jarayon turlari boʻyicha ajratilgan, umumiy sof TypeScript esa hamma joyda ishlatiladi:
+
+- **Main jarayon** — oynalar, vkladkalar, sessiyalar, xotira, IPC, AI soʻrovlari va yangilanishlar.
+- **Preload** — brauzer interfeysi va ichki sahifalar uchun kichik tiplangan koʻpriklar.
+- **Renderer** — brauzer interfeysi (vkladkalar, manzil satri, yon panellar, palitra) va ichki `aether://` sahifalari, hammasi React’da.
+- **Shared** — tiplar, sozlamalar sxemasi, mavzular, buyruqlar, URL qoidalari, noaniq qidiruv va IPC shartnomasi.
+
+Har bir vkladka — `WebContentsView`. Interfeys veb-sahifalarni chizmaydi: ularning joyini oʻlchaydi va main jarayonga har bir koʻrinadigan vkladka uchun toʻrtburchak yuboradi. `BrowserModel` — vkladkalar, guruhlar, ish maydonlari, profillar va boʻlingan koʻrinishlar uchun yagona haqiqat manbai; har bir oʻzgarish interfeysga tarqatiladigan va sessiyani tiklash uchun saqlanadigan snapshot hosil qiladi. Tarix, xatchoʻplar, ruxsatlar, yuklamalar va sozlamalar `node:sqlite` orqali SQLite’da, WAL rejimi va migratsiyalar bilan saqlanadi.
+
+## Asosiy funksiyalar
+
+<Features />
+
+## Texnik qiyinchiliklar
+
+- **Nativ koʻrinishlar doim HTML ustida chiziladi.** Palitra yoki menyuni sahifa ustiga shunchaki qoʻyib boʻlmaydi. Buning uchun interfeys main jarayondan koʻrinadigan vkladkalarning tasvirini soʻraydi, uni koʻrsatadi va panel yopilguncha haqiqiy koʻrinishlarni yashiradi.
+- **Jonli qolishi kerak boʻlgan panel.** Kengaytmalar paneli — istisno: u alohida nativ koʻrinish boʻlib, har bir joylashuvdan keyin vkladkalar ustiga koʻtariladi, shu sababli toʻliq ekrandan chiqmasdan har qanday interfeys rejimida ishlaydi.
+- **Sahifa interfeysni yopganda avtomatik yashirish.** Immersive va Pure rejimlarida kursorni main jarayon kuzatadi, chunki sahifa koʻrinishi interfeysni qoplaydi. Ikki marta Esc va chiqish tugmalari birikmasi interfeysni har doim qaytaradi.
+- **Sahifa egallab ololmaydigan tugmalar birikmalari.** Ular sahifa tugmani koʻrishidan oldin main jarayonda aniqlanadi, shuning uchun fokus veb-sahifada boʻlganda ham ishlaydi.
+
+## Qabul qilingan qarorlar
+
+- **Xavfsizlik sozlamalari muhokama qilinmaydi.** Sandbox, kontekst izolyatsiyasi, Node.js integratsiyasining yoʻqligi va web security doim yoqilgan, dasturchi vositalarida ham. ESLint qoidalari ularni oʻchirishga uringan kodni bloklaydi.
+- **IPC yuboruvchi boʻyicha tekshiriladi.** Brauzer interfeysi va ichki sahifalar qatʼiy kanallar roʻyxatini oladi, veb-sahifalar esa hech birini.
+- **AI kalitlari renderer’ga yetib bormaydi.** AI soʻrovlari main jarayondan yuboriladi, kalitlar tizim kalitlar ombori (Electron `safeStorage`) bilan shifrlanadi. Sahifa matni faqat foydalanuvchi oʻzi qoʻshgandagina yuboriladi.
+- **Oʻz yengil effektlarimiz.** Liquid Glass — `backdrop-filter` va SVG sindirish qatlami, fon esa zaxira CSS variantli kichik WebGL sheyder; CDN’dan yuklanadigan yoki three.js’ni tortib keladigan kutubxonalar oʻrniga.
+- **Nativ modullarsiz SQLite.** `node:sqlite` Electron ichidagi Node.js’ga oʻrnatilgan, shuning uchun har bir platforma va arxitektura uchun hech narsani qayta yigʻish shart emas.
+- **Yangilanishlar faqat soʻrov boʻyicha.** Hech narsa oʻz-oʻzidan yuklanmaydi va oʻrnatilmaydi.
+
+## Skrinshotlar
+
+<Gallery />
+
+## Natijalar va testlash
+
+<Results />
+
+Tiplar tekshiruvi va ESLint modul testlari bilan birga ishga tushadi. End-to-end testlar ilovaning haqiqiy oynasini boshqaradi, jumladan, qalqib chiquvchi oynasiga qaysi `chrome.*` API’lari mavjudligini qayd etadigan namunaviy MV3 kengaytmasini ham.
+
+## Joriy holat
+
+<Status />
+
+## Keyingi qadamlar
+
+- Yigʻilmalarni haqiqiy Windows va macOS mashinalarida tekshirish: Mica va Acrylic, Snap Layouts, macOS’dagi vibrancy effekti va oyna tugmalari.
+- Kodni imzolash, notarizatsiya va yangilanishlar kanali. Sertifikatlar boʻlmaguncha ular ataylab sozlanmagan.
+- Interfeys hozircha faqat ingliz tilida.
+- Boshqa ish maydoniga koʻchirilgan vkladka oʻzi ochilgan profilni saqlab qoladi.
+
+## Havolalar
+
+<Links />

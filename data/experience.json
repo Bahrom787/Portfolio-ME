@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ihl-hackathon-2026",
+    "date": "2026",
+    "title": { "en": "IHL Hackathon 2026", "ru": "IHL Hackathon 2026", "uz": "IHL Hackathon 2026" },
+    "place": null,
+    "description": {
+      "en": "Took part with ClickGuard AI, a hybrid anti-fraud system for a payment service: behaviour rules, Isolation Forest, graph analysis and AI explanations.",
+      "ru": "Участие с проектом ClickGuard AI — гибридной антифрод-системой для платёжного сервиса: поведенческие правила, Isolation Forest, графовый анализ и AI-объяснения.",
+      "uz": "ClickGuard AI loyihasi bilan qatnashdim — toʻlov xizmati uchun gibrid antifrod tizimi: xulq-atvor qoidalari, Isolation Forest, graf tahlili va AI tushuntirishlari."
+    },
+    "link": { "label": { "en": "Case study", "ru": "Разбор проекта", "uz": "Loyiha tahlili" }, "href": "/projects/clickguard-ai" }
+  },
+  {
+    "id": "own-projects",
+    "date": "2026",
+    "title": { "en": "Building my own projects", "ru": "Разработка собственных проектов", "uz": "Oʻz loyihalarimni yaratish" },
+    "place": null,
+    "description": {
+      "en": "AETHER Browser on Electron, the SelfDev tracker with a PWA version and the KARATE encyclopedia on Next.js. The source code is public on GitHub.",
+      "ru": "AETHER Browser на Electron, трекер SelfDev с PWA-версией и энциклопедия KARATE на Next.js. Исходный код открыт на GitHub.",
+      "uz": "Electron’dagi AETHER Browser, PWA versiyali SelfDev trekeri va Next.js’dagi KARATE ensiklopediyasi. Manba kodi GitHub’da ochiq."
+    },
+    "link": { "label": { "en": "All projects", "ru": "Все проекты", "uz": "Barcha loyihalar" }, "href": "/projects" }
+  },
+  {
+    "id": "languages",
+    "date": "",
+    "title": { "en": "Learning programming languages", "ru": "Изучение языков программирования", "uz": "Dasturlash tillarini oʻrganish" },
+    "place": null,
+    "description": {
+      "en": "JavaScript and Python as the main languages, TypeScript in the newer projects.",
+      "ru": "JavaScript и Python как основные языки, TypeScript — в новых проектах.",
+      "uz": "Asosiy tillar — JavaScript va Python, yangi loyihalarda TypeScript."
+    }
+  },
+  {
+    "id": "proweb",
+    "date": "",
+    "title": { "en": "Frontend development course", "ru": "Обучение frontend-разработке", "uz": "Frontend dasturlash kursi" },
+    "place": { "en": "PROWEB", "ru": "PROWEB", "uz": "PROWEB" },
+    "description": {
+      "en": "The foundation: markup, styles, JavaScript, React and working with Git.",
+      "ru": "Основа: вёрстка, стили, JavaScript, React и работа с Git.",
+      "uz": "Asos: verstka, uslublar, JavaScript, React va Git bilan ishlash."
+    }
+  }
+]

@@ -1,0 +1,634 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Fonts are served from this site (no third-party requests). Each file is split
+   by unicode range, so a browser downloads only the scripts a page uses.
+   Space Grotesk has no Cyrillic: Russian headings fall through to Manrope. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  /* Light theme */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eceef2;
+  --text: #0b0d12;
+  --muted: #565d6b;
+  --line: rgb(11 13 18 / 0.1);
+  --line-strong: rgb(11 13 18 / 0.18);
+  --accent: #3550e0;
+  --accent-contrast: #ffffff;
+  --blue: #5271ff;
+  --purple: #8b5cf6;
+  --cyan: #22d3ee;
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-rim: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 12px 32px -12px rgb(20 28 60 / 0.18);
+  --card-shadow: 0 1px 2px rgb(15 20 40 / 0.04), 0 16px 40px -24px rgb(15 20 40 / 0.18);
+  --spot: rgb(82 113 255 / 0.1);
+  --hero-veil: rgb(245 246 248 / 0.55);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --surface: #111318;
+  --surface-2: #181b22;
+  --text: #f5f5f7;
+  --muted: #9298a3;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --accent: #7d93ff;
+  --accent-contrast: #08090c;
+  --glass: rgb(17 19 24 / 0.55);
+  --glass-rim: rgb(255 255 255 / 0.14);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -32px rgb(0 0 0 / 0.8);
+  --spot: rgb(125 147 255 / 0.14);
+  --hero-veil: rgb(8 9 12 / 0.5);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-blue: var(--blue);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk Variable", "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--blue) 40%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* -------------------------------------------------------------- components */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1920px) {
+    .container-page {
+      max-width: 86rem;
+    }
+  }
+
+  /* No content-visibility here: it made menu links such as /#github land in
+     the wrong place, because section heights were only estimates until shown. */
+  .section {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .h-section {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    font-weight: 600;
+  }
+
+  /* Liquid glass: blurred, saturated backdrop + a bright inner rim. */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-rim);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--surface);
+    }
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--card-shadow);
+  }
+
+  /* Spotlight that follows the pointer (set by components/ui/spotlight.tsx). */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::before,
+  .spotlight:focus-within::before {
+    opacity: 1;
+  }
+
+  /* A light that travels along the card border. */
+  .beam::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--beam-angle), transparent 0 70%, var(--cyan) 82%, var(--blue) 90%, var(--purple) 96%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: beam 7s linear infinite;
+    pointer-events: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Liquid-metal logo: chrome light turns behind the letter and a sheen slides
+     across it. Only transforms are animated, so the motion stays on the GPU. */
+  .liquid-logo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 28%;
+    background: linear-gradient(145deg, #10131c, #05060a);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12) inset, 0 8px 24px -10px rgb(82 113 255 / 0.6);
+    overflow: hidden;
+  }
+  .liquid-logo::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(#5271ff, #22d3ee, #f5f5f7, #8b5cf6, #5271ff);
+    filter: blur(14px);
+    opacity: 0.55;
+    animation: spin 9s linear infinite;
+  }
+  .liquid-logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: sheen 6s ease-in-out infinite;
+  }
+  .liquid-logo > span {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(120deg, #ffffff 0%, #b9c4ff 30%, #ffffff 48%, #7fe9ff 68%, #c9b6ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5));
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Decorative loops run only while they are on screen
+   (components/ui/pointer-effects.tsx sets data-inview). */
+.js [data-loop]:not([data-inview]),
+.js [data-loop]:not([data-inview])::before,
+.js [data-loop]:not([data-inview])::after,
+.js [data-loop]:not([data-inview]) *,
+.js [data-loop]:not([data-inview]) *::before,
+.js [data-loop]:not([data-inview]) *::after {
+  animation-play-state: paused !important;
+}
+
+/* ------------------------------------------------------------------ motion */
+
+/* Hero headline: the lines come into focus one after another, once, on load.
+   They are visible (dimmed) from the very first frame — a headline that starts
+   hidden would delay the Largest Contentful Paint. */
+.line-in {
+  display: block;
+  animation: line-in 0.9s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+@keyframes line-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(0.28em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 768px) {
+  @keyframes line-in {
+    from {
+      opacity: 0.25;
+      transform: translateY(0.28em);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll reveal (components/animations/reveal.tsx toggles data-shown).
+   Without JavaScript everything stays visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page transition: a short fade when a route mounts. */
+.page-enter {
+  animation: page-enter 0.35s ease both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero background. The CSS gradient is always there; the WebGL shader fades in
+   on top of it on larger screens (components/animations/shader-gradient.tsx).
+   The colour field is an oversized layer moved with a transform, so the drift
+   costs no repaint. */
+.hero-gradient {
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(42% 40% at 72% 34%, color-mix(in srgb, var(--blue) 55%, transparent), transparent 70%),
+    radial-gradient(34% 36% at 26% 70%, color-mix(in srgb, var(--purple) 42%, transparent), transparent 70%),
+    radial-gradient(26% 30% at 58% 80%, color-mix(in srgb, var(--cyan) 30%, transparent), transparent 70%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-5%, -4%, 0) rotate(0deg) scale(1);
+  }
+  to {
+    transform: translate3d(6%, 5%, 0) rotate(9deg) scale(1.08);
+  }
+}
+
+/* Small parallax on the hero light, driven by scroll with no JavaScript. */
+@supports (animation-timeline: scroll()) {
+  .parallax-slow {
+    animation: parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes parallax {
+    to {
+      transform: translateY(12vh);
+    }
+  }
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee > ul {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  min-width: 100%;
+  justify-content: space-around;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover > ul,
+.marquee:focus-within > ul {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.scroll-cue {
+  animation: cue 2.2s ease-in-out infinite;
+}
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+}
+
+.skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, var(--surface-2), color-mix(in srgb, var(--surface-2) 60%, var(--surface)), var(--surface-2));
+  background-size: 200% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+@keyframes skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Everything that moves by itself stops for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .parallax-slow {
+    animation: none !important;
+  }
+  .marquee > ul[aria-hidden="true"] {
+    display: none;
+  }
+  .marquee > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+}
+
+/* -------------------------------------------------------------------- prose */
+
+.prose-site {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--text);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--text);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--text);
+  --tw-prose-pre-code: inherit;
+  --tw-prose-pre-bg: transparent;
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+  max-width: 68ch;
+}
+.prose-site :where(h2, h3) {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6rem;
+}
+.prose-site :where(code):not(:where(pre code)) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  font-weight: 500;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  padding: 0.1em 0.35em;
+}
+.prose-site :where(code):not(:where(pre code))::before,
+.prose-site :where(code):not(:where(pre code))::after {
+  content: none;
+}
+.prose-site pre {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface) !important;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  padding: 1rem 0;
+}
+.prose-site pre > code {
+  display: grid;
+  min-width: 100%;
+}
+.prose-site pre [data-line] {
+  padding-inline: 1rem;
+}
+/* Shiki dual themes (rehype-pretty-code) */
+.prose-site pre span {
+  color: var(--shiki-light);
+}
+[data-theme="dark"] .prose-site pre span {
+  color: var(--shiki-dark);
+}
+.prose-site table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* -------------------------------------------------------------------- print */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  :root,
+  [data-theme="dark"] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --text: #000;
+    --muted: #333;
+    --line: #bbb;
+    --line-strong: #888;
+    --accent: #000;
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  .no-print,
+  header,
+  footer {
+    display: none !important;
+  }
+  .card {
+    box-shadow: none;
+  }
+  a[href^="http"]::after {
+    content: "";
+  }
+  main {
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,818 @@
+[
+  {
+    "slug": "clickguard-ai",
+    "visible": true,
+    "featured": true,
+    "title": "ClickGuard AI",
+    "tagline": {
+      "en": "Anti-fraud system for a payment service, built for IHL Hackathon 2026",
+      "ru": "Антифрод-система для платёжного сервиса, созданная для IHL Hackathon 2026",
+      "uz": "IHL Hackathon 2026 uchun yaratilgan toʻlov xizmati antifrod tizimi"
+    },
+    "summary": {
+      "en": "A hybrid system that works without labelled data: behaviour rules, Isolation Forest, graph analysis of money flows and AI explanations. Every transaction gets a Risk Score from 0 to 100 and one of three risk levels, and an analyst reviews the result in a dashboard.",
+      "ru": "Гибридная система, которая работает без разметки: поведенческие правила, Isolation Forest, графовый анализ движения денег и AI-объяснения. Каждая операция получает Risk Score от 0 до 100 и один из трёх уровней риска, а аналитик разбирает результат в панели.",
+      "uz": "Belgilangan maʼlumotlarsiz ishlaydigan gibrid tizim: xulq-atvor qoidalari, Isolation Forest, pul oqimlarining graf tahlili va AI tushuntirishlari. Har bir operatsiya 0 dan 100 gacha Risk Score va uchta xavf darajasidan birini oladi, tahlilchi esa natijani panelda koʻrib chiqadi."
+    },
+    "status": "completed",
+    "statusNote": {
+      "en": "Submitted for both stages of the hackathon. The official F2 score is calculated by the organisers and is not known.",
+      "ru": "Сдан на обоих этапах хакатона. Официальную метрику F2 считают организаторы, она неизвестна.",
+      "uz": "Xakatonning ikkala bosqichida topshirilgan. Rasmiy F2 koʻrsatkichini tashkilotchilar hisoblaydi, u maʼlum emas."
+    },
+    "year": 2026,
+    "role": {
+      "en": "A team project made for IHL Hackathon 2026. The source code is published in my GitHub repository.",
+      "ru": "Командный проект для IHL Hackathon 2026. Исходный код опубликован в моём репозитории на GitHub.",
+      "uz": "IHL Hackathon 2026 uchun jamoaviy loyiha. Manba kodi GitHub’dagi repozitoriyimda eʼlon qilingan."
+    },
+    "tech": [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "pandas",
+      "NetworkX",
+      "React",
+      "Vite",
+      "Recharts",
+      "SQLite"
+    ],
+    "repo": "https://github.com/Bahrom787/hackaton",
+    "demo": "",
+    "cover": {
+      "kind": "screenshot",
+      "file": "dashboard",
+      "alt": {
+        "en": "ClickGuard AI dashboard: 1,420 operations blocked out of 98,470 analysed in stage 2",
+        "ru": "Панель ClickGuard AI: заблокировано 1 420 операций из 98 470 проанализированных на этапе 2",
+        "uz": "ClickGuard AI paneli: 2-bosqichda tahlil qilingan 98 470 ta operatsiyadan 1 420 tasi bloklangan"
+      }
+    },
+    "screenshots": [
+      {
+        "file": "dashboard",
+        "alt": {
+          "en": "Dashboard with KPI tiles, risk level bar and a chart of operations by day",
+          "ru": "Dashboard с KPI-плитками, шкалой уровней риска и графиком операций по дням",
+          "uz": "KPI plitkalari, xavf darajalari shkalasi va kunlik operatsiyalar grafigi bilan Dashboard"
+        },
+        "caption": {
+          "en": "Dashboard, stage 2 data",
+          "ru": "Dashboard, данные этапа 2",
+          "uz": "Dashboard, 2-bosqich maʼlumotlari"
+        }
+      },
+      {
+        "file": "transaction",
+        "alt": {
+          "en": "Transaction card with Risk Score, anomalies and the AI explanation",
+          "ru": "Карточка операции с Risk Score, аномалиями и AI-объяснением",
+          "uz": "Risk Score, anomaliyalar va AI tushuntirishi bilan operatsiya kartasi"
+        },
+        "caption": {
+          "en": "Transaction card",
+          "ru": "Карточка операции",
+          "uz": "Operatsiya kartasi"
+        }
+      },
+      {
+        "file": "graph",
+        "alt": {
+          "en": "Graph of links between clients, recipients and merchants",
+          "ru": "Граф связей между клиентами, получателями и магазинами",
+          "uz": "Mijozlar, qabul qiluvchilar va doʻkonlar oʻrtasidagi aloqalar grafi"
+        },
+        "caption": {
+          "en": "Link graph",
+          "ru": "Граф связей",
+          "uz": "Aloqalar grafi"
+        }
+      },
+      {
+        "file": "click-alert",
+        "alt": {
+          "en": "Demo Click notification asking the client to confirm an operation",
+          "ru": "Демо-оповещение Click с просьбой подтвердить операцию",
+          "uz": "Operatsiyani tasdiqlashni soʻraydigan demo Click bildirishnomasi"
+        },
+        "caption": {
+          "en": "Click notification (demo)",
+          "ru": "Click-оповещение (демо)",
+          "uz": "Click bildirishnomasi (demo)"
+        }
+      }
+    ],
+    "features": [
+      {
+        "en": "Transaction analysis: client profile against their own norm, velocity windows of 1 hour, 24 hours and 7 days",
+        "ru": "Анализ транзакций: профиль клиента относительно его собственной нормы, окна скорости 1 час, 24 часа и 7 дней",
+        "uz": "Tranzaksiyalar tahlili: mijozning oʻz meʼyoriga nisbatan profili, 1 soat, 24 soat va 7 kunlik tezlik oynalari"
+      },
+      {
+        "en": "Isolation Forest on 37 features; only the top 5% of anomaly scores count",
+        "ru": "Isolation Forest по 37 признакам; в оценку идут только верхние 5% аномальности",
+        "uz": "37 ta belgi boʻyicha Isolation Forest; bahoga faqat eng yuqori 5% anomaliya kiradi"
+      },
+      {
+        "en": "Graph analysis with NetworkX: a detector of cash-out networks (victim, drop, collector, shell merchant)",
+        "ru": "Графовый анализ на NetworkX: детектор сетей вывода денег (жертва, дроп, сборщик, подставной магазин)",
+        "uz": "NetworkX’da graf tahlili: pul yechib olish tarmoqlari detektori (jabrlanuvchi, drop, yigʻuvchi, soxta doʻkon)"
+      },
+      {
+        "en": "Risk Score 0–100 from 19 weighted signals and three risk levels with different actions",
+        "ru": "Risk Score 0–100 из 19 взвешенных сигналов и три уровня риска с разными действиями",
+        "uz": "19 ta vaznli signaldan 0–100 Risk Score va turli harakatli uchta xavf darajasi"
+      },
+      {
+        "en": "FastAPI backend with a documented REST API and Server-Sent Events",
+        "ru": "Backend на FastAPI с документированным REST API и Server-Sent Events",
+        "uz": "Hujjatlashtirilgan REST API va Server-Sent Events bilan FastAPI backend"
+      },
+      {
+        "en": "React dashboard: KPIs, charts, transactions, clients, merchants, link graph, complaints",
+        "ru": "Dashboard на React: KPI, графики, операции, клиенты, магазины, граф связей, жалобы",
+        "uz": "React’dagi Dashboard: KPI, grafiklar, operatsiyalar, mijozlar, doʻkonlar, aloqalar grafi, shikoyatlar"
+      },
+      {
+        "en": "AI explanations through an OpenAI-compatible API; every number is checked against the facts and the AI cannot change the score",
+        "ru": "AI-объяснения через OpenAI-совместимый API; каждое число сверяется с фактами, а ИИ не может изменить оценку",
+        "uz": "OpenAI-mos API orqali AI tushuntirishlari; har bir raqam faktlar bilan solishtiriladi, AI esa bahoni oʻzgartira olmaydi"
+      },
+      {
+        "en": "Click notifications (demo): “Was this you?” with an SMS code for the middle risk level",
+        "ru": "Click-уведомления (демо): «Это были вы?» с SMS-кодом для среднего уровня риска",
+        "uz": "Click bildirishnomalari (demo): oʻrta xavf darajasi uchun SMS-kodli “Bu siz edingizmi?”"
+      }
+    ],
+    "facts": [
+      {
+        "group": "data",
+        "label": {
+          "en": "Transactions analysed, stage 2",
+          "ru": "Проанализировано операций, этап 2",
+          "uz": "Tahlil qilingan operatsiyalar, 2-bosqich"
+        },
+        "value": "98 470"
+      },
+      {
+        "group": "data",
+        "label": {
+          "en": "Marked suspicious, stage 2",
+          "ru": "Помечено подозрительными, этап 2",
+          "uz": "Shubhali deb belgilangan, 2-bosqich"
+        },
+        "value": "1 420",
+        "note": {
+          "en": "1.44% of operations",
+          "ru": "1,44% операций",
+          "uz": "operatsiyalarning 1,44%"
+        }
+      },
+      {
+        "group": "data",
+        "label": {
+          "en": "Transactions analysed, stage 1",
+          "ru": "Проанализировано операций, этап 1",
+          "uz": "Tahlil qilingan operatsiyalar, 1-bosqich"
+        },
+        "value": "454 883"
+      },
+      {
+        "group": "data",
+        "label": {
+          "en": "Marked suspicious, stage 1",
+          "ru": "Помечено подозрительными, этап 1",
+          "uz": "Shubhali deb belgilangan, 1-bosqich"
+        },
+        "value": "6 513",
+        "note": {
+          "en": "1.43% of operations",
+          "ru": "1,43% операций",
+          "uz": "operatsiyalarning 1,43%"
+        }
+      },
+      {
+        "group": "tests",
+        "label": {
+          "en": "API, Click/SSE and CSV checks",
+          "ru": "Проверки API, Click/SSE и CSV",
+          "uz": "API, Click/SSE va CSV tekshiruvlari"
+        },
+        "value": "115 / 115"
+      },
+      {
+        "group": "tests",
+        "label": {
+          "en": "Interface checks in a browser",
+          "ru": "Проверки интерфейса в браузере",
+          "uz": "Brauzerdagi interfeys tekshiruvlari"
+        },
+        "value": "24 / 24"
+      },
+      {
+        "group": "tests",
+        "label": {
+          "en": "Unit tests of features and the network detector",
+          "ru": "Модульные тесты признаков и сетевого детектора",
+          "uz": "Belgilar va tarmoq detektorining modul testlari"
+        },
+        "value": "20 / 20"
+      },
+      {
+        "group": "quality",
+        "label": {
+          "en": "Official F2 score",
+          "ru": "Официальная метрика F2",
+          "uz": "Rasmiy F2 koʻrsatkichi"
+        },
+        "value": "—",
+        "note": {
+          "en": "Not known: the data has no labels and the metric is calculated by the organisers.",
+          "ru": "Неизвестна: в данных нет разметки, метрику считают организаторы.",
+          "uz": "Nomaʼlum: maʼlumotlarda belgilar yoʻq, koʻrsatkichni tashkilotchilar hisoblaydi."
+        }
+      },
+      {
+        "group": "quality",
+        "label": {
+          "en": "Proxy check on known complaints",
+          "ru": "Прокси-проверка на известных жалобах",
+          "uz": "Maʼlum shikoyatlar boʻyicha proksi-tekshiruv"
+        },
+        "value": "24 / 26",
+        "note": {
+          "en": "Operations from 10 complaints found by manual investigation (organisers' baseline: 9 of 26). A recall check on known episodes, not a classification metric.",
+          "ru": "Операции из 10 жалоб, найденные при ручном расследовании (baseline организаторов — 9 из 26). Это проверка полноты на известных эпизодах, а не метрика классификации.",
+          "uz": "Qoʻlda tekshiruvda topilgan 10 ta shikoyatdagi operatsiyalar (tashkilotchilar baseline’i — 26 tadan 9 ta). Bu maʼlum epizodlardagi toʻliqlik tekshiruvi, tasniflash koʻrsatkichi emas."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "aether-browser",
+    "visible": true,
+    "featured": true,
+    "title": "AETHER Browser",
+    "tagline": {
+      "en": "A desktop browser on Electron and Chromium with a Liquid Glass interface you can reshape",
+      "ru": "Настольный браузер на Electron и Chromium с интерфейсом Liquid Glass, который можно перестроить под себя",
+      "uz": "Oʻzingizga moslab qayta qurish mumkin boʻlgan Liquid Glass interfeysli, Electron va Chromium asosidagi desktop brauzer"
+    },
+    "summary": {
+      "en": "A browser for Windows and macOS where the interface is a setting, not a given: themes, tab layouts, interface modes, a Bento start page, split view, workspaces, a command palette, developer tools and an AI sidebar that works with your own keys.",
+      "ru": "Браузер для Windows и macOS, в котором интерфейс — это настройка, а не данность: темы, раскладки вкладок, режимы интерфейса, стартовая Bento-страница, Split View, рабочие пространства, палитра команд, инструменты разработчика и AI-панель со своими ключами.",
+      "uz": "Windows va macOS uchun brauzer, unda interfeys — sozlama: mavzular, vkladkalar joylashuvi, interfeys rejimlari, Bento boshlangʻich sahifa, Split View, ish maydonlari, buyruqlar palitrasi, dasturchi vositalari va oʻz kalitlaringiz bilan ishlaydigan AI-panel."
+    },
+    "status": "in-development",
+    "statusNote": {
+      "en": "Version 0.1.0, early development. Nothing has been released. Installers build in CI, but they have not been opened on real Windows or macOS machines yet.",
+      "ru": "Версия 0.1.0, ранняя разработка. Релизов нет. Установщики собираются в CI, но на реальных машинах Windows и macOS ещё не проверялись.",
+      "uz": "0.1.0 versiya, ilk bosqich. Reliz chiqarilmagan. Oʻrnatgichlar CI’da yigʻiladi, ammo haqiqiy Windows va macOS mashinalarida hali tekshirilmagan."
+    },
+    "year": 2026,
+    "role": {
+      "en": "Author of the project. The repository is public on my GitHub.",
+      "ru": "Автор проекта. Репозиторий открыт на моём GitHub.",
+      "uz": "Loyiha muallifi. Repozitoriy GitHub’imda ochiq."
+    },
+    "tech": [
+      "TypeScript",
+      "Electron",
+      "React",
+      "Tailwind CSS",
+      "Motion",
+      "Zustand",
+      "SQLite",
+      "Zod",
+      "Vitest",
+      "Playwright"
+    ],
+    "repo": "https://github.com/Bahrom787/AETHER-BROWSER",
+    "demo": "",
+    "cover": {
+      "kind": "icon",
+      "file": "icon",
+      "alt": {
+        "en": "AETHER Browser application icon",
+        "ru": "Иконка приложения AETHER Browser",
+        "uz": "AETHER Browser ilovasi ikonkasi"
+      }
+    },
+    "screenshots": [],
+    "features": [
+      {
+        "en": "Liquid Glass interface: backdrop blur with an SVG refraction layer, a WebGL background with a CSS fallback",
+        "ru": "Интерфейс Liquid Glass: размытие фона со слоем преломления на SVG, WebGL-фон с резервным CSS-вариантом",
+        "uz": "Liquid Glass interfeysi: SVG sindirish qatlami bilan fon xiralashuvi, zaxira CSS variantli WebGL fon"
+      },
+      {
+        "en": "AETHER Studio: 12 built-in themes plus your own, colours, glass, fonts, backgrounds, saved looks, JSON import and export",
+        "ru": "AETHER Studio: 12 встроенных тем и свои, цвета, стекло, шрифты, фоны, сохранённые образы, импорт и экспорт JSON",
+        "uz": "AETHER Studio: 12 ta tayyor mavzu va oʻzingizniki, ranglar, shisha, shriftlar, fonlar, saqlangan koʻrinishlar, JSON import va eksport"
+      },
+      {
+        "en": "Tab layouts: top, bottom, left, right, floating or icons only; toolbar order by drag and drop",
+        "ru": "Раскладки вкладок: сверху, снизу, слева, справа, плавающие или только иконки; порядок панели инструментов перетаскиванием",
+        "uz": "Vkladkalar joylashuvi: yuqorida, pastda, chapda, oʻngda, suzuvchi yoki faqat ikonkalar; asboblar paneli tartibi sudrab qoʻyiladi"
+      },
+      {
+        "en": "Workspaces with their own tabs, groups, colour and theme; profiles with separate cookies, storage and cache",
+        "ru": "Рабочие пространства со своими вкладками, группами, цветом и темой; профили с отдельными cookies, хранилищем и кэшем",
+        "uz": "Oʻz vkladkalari, guruhlari, rangi va mavzusiga ega ish maydonlari; alohida cookie, xotira va keshli profillar"
+      },
+      {
+        "en": "Split view: two panes side by side or stacked, or a 2×2 grid",
+        "ru": "Split View: две панели рядом или друг над другом либо сетка 2×2",
+        "uz": "Split View: yonma-yon yoki ustma-ust ikki panel yoxud 2×2 toʻr"
+      },
+      {
+        "en": "Interface modes Standard, Compact, Immersive, Pure and Custom, separate from window and page full screen",
+        "ru": "Режимы интерфейса Standard, Compact, Immersive, Pure и Custom, отдельные от полноэкранного режима окна и страницы",
+        "uz": "Standard, Compact, Immersive, Pure va Custom interfeys rejimlari — oyna va sahifaning toʻliq ekran rejimidan alohida"
+      },
+      {
+        "en": "AI sidebar for OpenRouter, OpenAI, Anthropic, Gemini, Ollama, LM Studio and any OpenAI-compatible server; keys are encrypted in the system keychain",
+        "ru": "AI-панель для OpenRouter, OpenAI, Anthropic, Gemini, Ollama, LM Studio и любого OpenAI-совместимого сервера; ключи шифруются системным хранилищем",
+        "uz": "OpenRouter, OpenAI, Anthropic, Gemini, Ollama, LM Studio va har qanday OpenAI-mos server uchun AI-panel; kalitlar tizim kalitlar omborida shifrlanadi"
+      },
+      {
+        "en": "Developer mode: local projects, viewport sizes, colour picker, accessibility checks, JSON viewer, temporary CSS",
+        "ru": "Режим разработчика: локальные проекты, размеры области просмотра, пипетка, проверки доступности, просмотр JSON, временный CSS",
+        "uz": "Dasturchi rejimi: lokal loyihalar, koʻrish maydoni oʻlchamlari, rang tanlagich, qulaylik tekshiruvlari, JSON koʻruvchi, vaqtinchalik CSS"
+      },
+      {
+        "en": "Command palette on Ctrl+K / ⌘K with fuzzy search and rebindable shortcuts",
+        "ru": "Палитра команд по Ctrl+K / ⌘K с нечётким поиском и переназначаемыми сочетаниями клавиш",
+        "uz": "Ctrl+K / ⌘K orqali noaniq qidiruvli va qayta tayinlanadigan tugmalar birikmali buyruqlar palitrasi"
+      }
+    ],
+    "facts": [
+      {
+        "group": "tests",
+        "label": {
+          "en": "Unit tests (Vitest)",
+          "ru": "Модульные тесты (Vitest)",
+          "uz": "Modul testlari (Vitest)"
+        },
+        "value": "87",
+        "note": {
+          "en": "Passing locally and in GitHub Actions",
+          "ru": "Проходят локально и в GitHub Actions",
+          "uz": "Lokal va GitHub Actions’da oʻtadi"
+        }
+      },
+      {
+        "group": "tests",
+        "label": {
+          "en": "End-to-end tests in a real Electron window",
+          "ru": "Сквозные тесты в настоящем окне Electron",
+          "uz": "Haqiqiy Electron oynasidagi end-to-end testlar"
+        },
+        "value": "11",
+        "note": {
+          "en": "Playwright with Xvfb on Linux; not run on Windows or macOS yet",
+          "ru": "Playwright с Xvfb на Linux; на Windows и macOS ещё не запускались",
+          "uz": "Linux’da Xvfb bilan Playwright; Windows va macOS’da hali ishga tushirilmagan"
+        }
+      },
+      {
+        "group": "tests",
+        "label": {
+          "en": "Installers built in CI",
+          "ru": "Установщики, собранные в CI",
+          "uz": "CI’da yigʻilgan oʻrnatgichlar"
+        },
+        "value": "EXE · DMG",
+        "note": {
+          "en": "Unsigned; not opened on a real machine yet",
+          "ru": "Без подписи; на реальной машине ещё не открывались",
+          "uz": "Imzosiz; haqiqiy mashinada hali ochilmagan"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "selfdev",
+    "visible": true,
+    "featured": true,
+    "title": "SelfDev",
+    "tagline": {
+      "en": "A local tracker for daily self-development that works offline",
+      "ru": "Локальный трекер ежедневного саморазвития, который работает офлайн",
+      "uz": "Oflayn ishlaydigan kundalik oʻz-oʻzini rivojlantirish lokal trekeri"
+    },
+    "summary": {
+      "en": "Tasks, habits, goals, a diary, sleep, water and focus sessions in one place. It exists as a desktop app on Python and Flet and as a web app (PWA) that installs on iPhone, Android and desktop. All data stays on the device.",
+      "ru": "Задачи, привычки, цели, дневник, сон, вода и фокус-сессии в одном месте. Есть настольное приложение на Python и Flet и веб-приложение (PWA), которое устанавливается на iPhone, Android и компьютер. Все данные остаются на устройстве.",
+      "uz": "Vazifalar, odatlar, maqsadlar, kundalik, uyqu, suv va fokus-sessiyalar bir joyda. Python va Flet’dagi desktop ilova hamda iPhone, Android va kompyuterga oʻrnatiladigan veb-ilova (PWA) sifatida mavjud. Barcha maʼlumotlar qurilmada qoladi."
+    },
+    "status": "active",
+    "statusNote": {
+      "en": "Works on desktop and as a PWA. On phones alarms ring only while the app is open.",
+      "ru": "Работает на компьютере и как PWA. На телефоне будильники срабатывают, только пока приложение открыто.",
+      "uz": "Kompyuterda va PWA sifatida ishlaydi. Telefonda budilniklar faqat ilova ochiq turganda ishlaydi."
+    },
+    "year": 2026,
+    "role": {
+      "en": "Author of the project. The repository is public on my GitHub.",
+      "ru": "Автор проекта. Репозиторий открыт на моём GitHub.",
+      "uz": "Loyiha muallifi. Repozitoriy GitHub’imda ochiq."
+    },
+    "tech": [
+      "Python",
+      "Flet",
+      "JavaScript",
+      "PWA",
+      "Service Worker",
+      "HTML",
+      "CSS",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/Bahrom787/Selfdev",
+    "demo": "https://bahrom787.github.io/Selfdev/",
+    "cover": {
+      "kind": "screenshot",
+      "file": "desktop",
+      "alt": {
+        "en": "SelfDev home screen on desktop: tasks for today, Pomodoro and tiles for water, sleep, habits, goals and diary",
+        "ru": "Главная SelfDev на компьютере: задачи на сегодня, Pomodoro и плитки воды, сна, привычек, целей и дневника",
+        "uz": "SelfDev’ning kompyuterdagi bosh sahifasi: bugungi vazifalar, Pomodoro hamda suv, uyqu, odatlar, maqsadlar va kundalik plitkalari"
+      }
+    },
+    "screenshots": [
+      {
+        "file": "desktop",
+        "alt": {
+          "en": "SelfDev home screen on desktop with a side menu and a bento grid",
+          "ru": "Главная SelfDev на компьютере с боковым меню и bento-сеткой",
+          "uz": "Yon menyu va bento toʻrli SelfDev’ning kompyuterdagi bosh sahifasi"
+        },
+        "caption": {
+          "en": "Home, desktop",
+          "ru": "Главная, компьютер",
+          "uz": "Bosh sahifa, kompyuter"
+        }
+      },
+      {
+        "file": "mobile",
+        "alt": {
+          "en": "SelfDev home screen on a phone with a bottom navigation bar",
+          "ru": "Главная SelfDev на телефоне с нижней панелью навигации",
+          "uz": "Pastki navigatsiya paneli bilan SelfDev’ning telefondagi bosh sahifasi"
+        },
+        "caption": {
+          "en": "Home, phone",
+          "ru": "Главная, телефон",
+          "uz": "Bosh sahifa, telefon"
+        }
+      }
+    ],
+    "features": [
+      {
+        "en": "18 sections in the web version: Pomodoro, tasks, calendar, goals, habits, water, sleep, diary, balance wheel, mood, breathing and more",
+        "ru": "18 разделов в веб-версии: Pomodoro, задачи, календарь, цели, привычки, вода, сон, дневник, колесо баланса, настроение, дыхание и другие",
+        "uz": "Veb-versiyada 18 ta boʻlim: Pomodoro, vazifalar, kalendar, maqsadlar, odatlar, suv, uyqu, kundalik, muvozanat gʻildiragi, kayfiyat, nafas va boshqalar"
+      },
+      {
+        "en": "Works offline: a service worker caches the app, data lives in the browser or in a local file",
+        "ru": "Работает офлайн: service worker кэширует приложение, данные хранятся в браузере или локальном файле",
+        "uz": "Oflayn ishlaydi: service worker ilovani keshlaydi, maʼlumotlar brauzerda yoki lokal faylda saqlanadi"
+      },
+      {
+        "en": "One backup format for desktop and web, so a copy from one restores in the other",
+        "ru": "Единый формат резервной копии для настольной и веб-версии: копия из одной восстанавливается в другой",
+        "uz": "Desktop va veb uchun yagona zaxira nusxa formati: biridan olingan nusxa ikkinchisida tiklanadi"
+      },
+      {
+        "en": "Recovery from a damaged data file: the broken file is kept aside and the last good copy is loaded",
+        "ru": "Восстановление при повреждении файла данных: сломанный файл сохраняется отдельно, загружается последняя исправная копия",
+        "uz": "Maʼlumotlar fayli buzilganda tiklash: buzilgan fayl alohida saqlanadi, oxirgi sogʻlom nusxa yuklanadi"
+      },
+      {
+        "en": "Adaptive interface: bottom bar and a swipe drawer on phones, a side menu and a card grid on larger screens",
+        "ru": "Адаптивный интерфейс: нижняя панель и меню-шторка на телефоне, боковое меню и сетка карточек на больших экранах",
+        "uz": "Moslashuvchan interfeys: telefonda pastki panel va surma menyu, katta ekranlarda yon menyu va kartalar toʻri"
+      },
+      {
+        "en": "An offline library of 440 quotes taken from Leo Tolstoy's anthologies, with links to the source edition",
+        "ru": "Офлайн-подборка из 440 цитат по антологиям Л. Н. Толстого со ссылками на электронное издание",
+        "uz": "L. N. Tolstoy antologiyalaridan olingan 440 ta iqtibosdan iborat oflayn toʻplam, manba nashrga havolalar bilan"
+      }
+    ],
+    "facts": [
+      {
+        "group": "tests",
+        "label": {
+          "en": "Smoke test of every screen",
+          "ru": "Smoke-тест всех экранов",
+          "uz": "Barcha ekranlarning smoke-testi"
+        },
+        "value": "320 · 390 · 1180 px",
+        "note": {
+          "en": "Also checks backup and restore, a damaged data file, half-hour sleep records and Pomodoro statistics. Runs in GitHub Actions before each publication.",
+          "ru": "Также проверяет резервную копию и восстановление, повреждённый файл данных, учёт сна по получасам и статистику Pomodoro. Запускается в GitHub Actions перед каждой публикацией.",
+          "uz": "Shuningdek zaxira nusxa va tiklash, buzilgan maʼlumotlar fayli, yarim soatlik uyqu yozuvlari va Pomodoro statistikasini tekshiradi. Har bir nashrdan oldin GitHub Actions’da ishga tushadi."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "karate",
+    "visible": true,
+    "featured": true,
+    "title": "KARATE",
+    "tagline": {
+      "en": "A digital encyclopedia of Shotokan and Kyokushinkai karate",
+      "ru": "Цифровая энциклопедия каратэ Shotokan и Kyokushinkai",
+      "uz": "Shotokan va Kyokushinkai karatesining raqamli ensiklopediyasi"
+    },
+    "summary": {
+      "en": "A Russian-language library for daily reading: history, a kata catalogue, bunkai, kihon, kumite, masters, philosophy and Japanese terminology. Every statement links to a source, and legends and disputed facts are marked as such.",
+      "ru": "Русскоязычная библиотека для ежедневного чтения: история, каталог ката, бункай, кихон, кумитэ, мастера, философия и японская терминология. Каждое утверждение сопровождается ссылкой на источник, легенды и спорные сведения помечены.",
+      "uz": "Kundalik oʻqish uchun rus tilidagi kutubxona: tarix, kata katalogi, bunkay, kihon, kumite, ustozlar, falsafa va yapon terminologiyasi. Har bir fikr manbaga havola bilan berilgan, afsonalar va bahsli maʼlumotlar alohida belgilangan."
+    },
+    "status": "in-development",
+    "statusNote": {
+      "en": "Version 0.1.0. The site builds and the content is written, but it is not published yet, many articles are still marked “partially verified” and images are pending.",
+      "ru": "Версия 0.1.0. Сайт собирается и контент написан, но он ещё не опубликован, многие статьи пока имеют статус «частично проверено», изображения не добавлены.",
+      "uz": "0.1.0 versiya. Sayt yigʻiladi va kontent yozilgan, ammo hali nashr etilmagan, koʻp maqolalar “qisman tekshirilgan” holatida, rasmlar qoʻshilmagan."
+    },
+    "year": 2026,
+    "role": {
+      "en": "Author of the project. The repository is public on my GitHub.",
+      "ru": "Автор проекта. Репозиторий открыт на моём GitHub.",
+      "uz": "Loyiha muallifi. Repozitoriy GitHub’imda ochiq."
+    },
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "MDX",
+      "Pagefind",
+      "Service Worker"
+    ],
+    "repo": "https://github.com/Bahrom787/KARATE",
+    "demo": "",
+    "cover": {
+      "kind": "artwork",
+      "file": "cover",
+      "alt": {
+        "en": "KARATE-DO cover: the characters 空手道 and an ensō circle",
+        "ru": "Обложка KARATE-DO: иероглифы 空手道 и круг энсо",
+        "uz": "KARATE-DO muqovasi: 空手道 ierogliflari va enso doirasi"
+      }
+    },
+    "screenshots": [],
+    "features": [
+      {
+        "en": "An article reads like a book page: a line of about 68 characters, a table of contents, an infobox and footnotes with back links",
+        "ru": "Статья читается как страница книги: строка около 68 знаков, оглавление, карточка и сноски с обратными ссылками",
+        "uz": "Maqola kitob sahifasidek oʻqiladi: taxminan 68 belgili satr, mundarija, maʼlumot kartasi va qaytish havolali izohlar"
+      },
+      {
+        "en": "A kata catalogue for both styles with history, names and bunkai",
+        "ru": "Каталог ката обоих стилей с историей, названиями и бункай",
+        "uz": "Ikkala uslub uchun tarix, nomlar va bunkay bilan kata katalogi"
+      },
+      {
+        "en": "A dictionary of Japanese terms in 13 groups and a timeline of events",
+        "ru": "Словарь японских терминов в 13 группах и хронология событий",
+        "uz": "13 guruhdagi yapon atamalari lugʻati va voqealar xronologiyasi"
+      },
+      {
+        "en": "Full-text search in the browser (Pagefind) that understands spelling variants: Шотокан, Сётокан, Shotokan, 松濤館",
+        "ru": "Полнотекстовый поиск в браузере (Pagefind) с учётом вариантов написания: Шотокан, Сётокан, Shotokan, 松濤館",
+        "uz": "Brauzerda toʻliq matnli qidiruv (Pagefind), yozilish variantlarini tushunadi: Шотокан, Сётокан, Shotokan, 松濤館"
+      },
+      {
+        "en": "Reading panel: font size, serif or sans, theme, reading mode, favourites and print styles",
+        "ru": "Панель чтения: размер шрифта, с засечками или без, тема, режим чтения, избранное и стили печати",
+        "uz": "Oʻqish paneli: shrift oʻlchami, serifli yoki serifsiz, mavzu, oʻqish rejimi, sevimlilar va chop etish uslublari"
+      },
+      {
+        "en": "Works offline: visited pages are cached and favourites are saved for reading without a connection",
+        "ru": "Работает офлайн: посещённые страницы кэшируются, избранное сохраняется для чтения без интернета",
+        "uz": "Oflayn ishlaydi: koʻrilgan sahifalar keshlanadi, sevimlilar internetsiz oʻqish uchun saqlanadi"
+      }
+    ],
+    "facts": [
+      {
+        "group": "data",
+        "label": {
+          "en": "Articles in MDX",
+          "ru": "Статей в MDX",
+          "uz": "MDX maqolalar"
+        },
+        "value": "402"
+      },
+      {
+        "group": "data",
+        "label": {
+          "en": "Kata articles",
+          "ru": "Статей о ката",
+          "uz": "Kata haqida maqolalar"
+        },
+        "value": "57"
+      },
+      {
+        "group": "data",
+        "label": {
+          "en": "Dictionary terms",
+          "ru": "Терминов в словаре",
+          "uz": "Lugʻatdagi atamalar"
+        },
+        "value": "439"
+      },
+      {
+        "group": "data",
+        "label": {
+          "en": "Timeline events",
+          "ru": "Событий в хронологии",
+          "uz": "Xronologiyadagi voqealar"
+        },
+        "value": "140"
+      },
+      {
+        "group": "tests",
+        "label": {
+          "en": "Checks before each build",
+          "ru": "Проверки перед каждой сборкой",
+          "uz": "Har bir yigʻishdan oldingi tekshiruvlar"
+        },
+        "value": "content · links · types",
+        "note": {
+          "en": "Frontmatter and MDX compilation, broken internal links and anchors, ESLint, TypeScript and node:test suites.",
+          "ru": "Frontmatter и компиляция MDX, битые внутренние ссылки и якоря, ESLint, TypeScript и тесты node:test.",
+          "uz": "Frontmatter va MDX kompilyatsiyasi, buzilgan ichki havolalar va yakorlar, ESLint, TypeScript va node:test testlari."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "itlearn",
+    "visible": true,
+    "featured": false,
+    "title": "ITLearn",
+    "tagline": {
+      "en": "A platform for learning programming with an AI tutor",
+      "ru": "Платформа для изучения программирования с ИИ-преподавателем",
+      "uz": "AI oʻqituvchili dasturlashni oʻrganish platformasi"
+    },
+    "summary": {
+      "en": "Short theory, code written right in the browser and an instant check by tests in an isolated sandbox. The AI explains mistakes and gives hints step by step without handing over the solution.",
+      "ru": "Короткая теория, код прямо в браузере и мгновенная проверка тестами в изолированной песочнице. ИИ объясняет ошибки и даёт подсказки по шагам, не выдавая готовое решение.",
+      "uz": "Qisqa nazariya, toʻgʻridan-toʻgʻri brauzerda yoziladigan kod va izolyatsiyalangan muhitda testlar bilan darhol tekshiruv. AI xatolarni tushuntiradi va tayyor yechimni bermasdan bosqichma-bosqich maslahat beradi."
+    },
+    "status": "in-development",
+    "year": 2026,
+    "role": null,
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Monaco Editor",
+      "Docker"
+    ],
+    "repo": "https://github.com/Bahrom787/itlearn",
+    "demo": "",
+    "cover": null,
+    "screenshots": [],
+    "features": [],
+    "facts": []
+  },
+  {
+    "slug": "ai-code-editor",
+    "visible": true,
+    "featured": false,
+    "title": "AI Code Editor",
+    "tagline": {
+      "en": "A web code editor with an AI assistant",
+      "ru": "Веб-редактор кода с ИИ-ассистентом",
+      "uz": "AI yordamchili veb kod muharriri"
+    },
+    "summary": {
+      "en": "Projects and files are stored in PostgreSQL and edited in Monaco. The assistant sees the project context and proposes edits that you review as a diff and apply yourself. Code runs in an isolated sandbox with resource limits.",
+      "ru": "Проекты и файлы хранятся в PostgreSQL и редактируются в Monaco. Ассистент видит контекст проекта и предлагает правки, которые вы просматриваете как разницу и применяете сами. Код запускается в изолированной песочнице с ограничениями ресурсов.",
+      "uz": "Loyihalar va fayllar PostgreSQL’da saqlanadi va Monaco’da tahrirlanadi. Yordamchi loyiha kontekstini koʻradi va oʻzgartirishlar taklif qiladi — siz ularni farq sifatida koʻrib, oʻzingiz qoʻllaysiz. Kod resurslari cheklangan izolyatsiyalangan muhitda ishga tushadi."
+    },
+    "status": "in-development",
+    "year": 2026,
+    "role": null,
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Monaco Editor",
+      "Docker"
+    ],
+    "repo": "https://github.com/Bahrom787/ai-code-editor",
+    "demo": "",
+    "cover": null,
+    "screenshots": [],
+    "features": [],
+    "facts": []
+  },
+  {
+    "slug": "ai-ielts",
+    "visible": true,
+    "featured": false,
+    "title": "AI IELTS",
+    "tagline": {
+      "en": "A platform for self-study for IELTS Academic and General Training",
+      "ru": "Платформа для самостоятельной подготовки к IELTS Academic и General Training",
+      "uz": "IELTS Academic va General Training’ga mustaqil tayyorlanish platformasi"
+    },
+    "summary": {
+      "en": "Listening and Reading tests with automatic checking, Writing and Speaking assessed by AI against the four public IELTS criteria, mock exams, progress and a personal dictionary. Scores are an approximate estimate, not an official IELTS band.",
+      "ru": "Тесты Listening и Reading с автоматической проверкой, Writing и Speaking с оценкой ИИ по четырём открытым критериям IELTS, пробные экзамены, прогресс и личный словарь. Баллы — приблизительная оценка, а не официальный результат IELTS.",
+      "uz": "Avtomatik tekshiriladigan Listening va Reading testlari, IELTSning toʻrtta ochiq mezoni boʻyicha AI baholaydigan Writing va Speaking, sinov imtihonlari, progress va shaxsiy lugʻat. Ballar — taxminiy baho, rasmiy IELTS natijasi emas."
+    },
+    "status": "in-development",
+    "year": 2026,
+    "role": null,
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "repo": "https://github.com/Bahrom787/ai-IELTS",
+    "demo": "",
+    "cover": null,
+    "screenshots": [],
+    "features": [],
+    "facts": []
+  },
+  {
+    "slug": "smart-finance",
+    "visible": true,
+    "featured": false,
+    "title": "Smart Finance",
+    "tagline": {
+      "en": "Personal budgeting for people who keep money in several currencies",
+      "ru": "Личный бюджет для тех, кто держит деньги в нескольких валютах",
+      "uz": "Pulini bir necha valyutada saqlaydiganlar uchun shaxsiy byudjet"
+    },
+    "summary": {
+      "en": "Wallets in UZS, USD, EUR and RUB with manual exchange rates, monthly budgets, goals, subscriptions, a payment calendar, CSV bank-statement import and AI-assisted analytics. The app never moves money; AI features are informational only.",
+      "ru": "Кошельки в UZS, USD, EUR и RUB с ручными курсами, месячные бюджеты, цели, подписки, календарь платежей, импорт банковских выписок из CSV и аналитика с помощью ИИ. Приложение не переводит деньги; AI-функции носят только информационный характер.",
+      "uz": "UZS, USD, EUR va RUB hamyonlari qoʻlda kiritiladigan kurslar bilan, oylik byudjetlar, maqsadlar, obunalar, toʻlovlar kalendari, bank koʻchirmalarini CSV’dan import qilish va AI yordamidagi tahlil. Ilova pul oʻtkazmaydi; AI funksiyalari faqat maʼlumot beradi."
+    },
+    "status": "in-development",
+    "year": 2026,
+    "role": null,
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Recharts",
+      "Docker"
+    ],
+    "repo": "https://github.com/Bahrom787/AI-Finance",
+    "demo": "",
+    "cover": null,
+    "screenshots": [],
+    "features": [],
+    "facts": []
+  },
+  {
+    "slug": "textime",
+    "visible": true,
+    "featured": false,
+    "title": "TEXTIME",
+    "tagline": {
+      "en": "A B2B website for a clothing manufacturer",
+      "ru": "B2B-сайт производителя одежды",
+      "uz": "Kiyim ishlab chiqaruvchining B2B sayti"
+    },
+    "summary": {
+      "en": "A catalogue of models, a multilingual interface, light and dark themes, materials, Private Label, FAQ and a form for estimating a wholesale batch.",
+      "ru": "Каталог моделей, мультиязычный интерфейс, светлая и тёмная темы, материалы, Private Label, FAQ и форма расчёта оптовой партии.",
+      "uz": "Modellar katalogi, koʻp tilli interfeys, yorugʻ va qorongʻi mavzular, materiallar, Private Label, FAQ va ulgurji partiyani hisoblash shakli."
+    },
+    "status": "active",
+    "year": 2026,
+    "role": null,
+    "tech": [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Vitest"
+    ],
+    "repo": "https://github.com/Bahrom787/TEXTIME",
+    "demo": "https://textime.vercel.app",
+    "cover": null,
+    "screenshots": [],
+    "features": [],
+    "facts": []
+  }
+]

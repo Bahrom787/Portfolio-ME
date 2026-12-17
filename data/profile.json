@@ -1,0 +1,64 @@
+{
+  "name": "Bahrom",
+  "fullName": "",
+  "monogram": "B",
+  "role": {
+    "en": "Frontend Developer & Creative Coder",
+    "ru": "Frontend-разработчик и креативный кодер",
+    "uz": "Frontend dasturchi va kreativ koder"
+  },
+  "headline": {
+    "en": "Hi, I'm Bahrom.",
+    "ru": "Привет, я Бахром.",
+    "uz": "Salom, men Bahromman."
+  },
+  "tagline": {
+    "en": "Building modern digital experiences, creative interfaces and intelligent applications.",
+    "ru": "Создаю современные цифровые продукты, выразительные интерфейсы и приложения с искусственным интеллектом.",
+    "uz": "Zamonaviy raqamli mahsulotlar, ijodiy interfeyslar va sunʼiy intellektli ilovalar yarataman."
+  },
+  "bio": {
+    "en": "Frontend developer studying at PROWEB. I build my own applications, explore artificial intelligence and take part in hackathons.",
+    "ru": "Frontend-разработчик, учусь в PROWEB. Разрабатываю собственные приложения, изучаю искусственный интеллект и участвую в хакатонах.",
+    "uz": "PROWEB’da tahsil olayotgan frontend dasturchiman. Oʻz ilovalarimni yarataman, sunʼiy intellektni oʻrganaman va xakatonlarda qatnashaman."
+  },
+  "about": [
+    {
+      "en": "I came to frontend because an interface is where an idea becomes something a person can touch. I like the whole path: from a layout in Figma to a component that behaves well on a phone, with a keyboard and in a slow network.",
+      "ru": "Я пришёл во frontend, потому что интерфейс — это место, где идея становится тем, чем человек может пользоваться. Мне нравится весь путь: от макета в Figma до компонента, который хорошо работает на телефоне, с клавиатуры и при медленной сети.",
+      "uz": "Frontendga kelishimning sababi oddiy: interfeys — gʻoya inson foydalana oladigan narsaga aylanadigan joy. Menga butun yoʻl yoqadi: Figma’dagi maketdan tortib telefonda, klaviaturada va sekin tarmoqda ham yaxshi ishlaydigan komponentgacha."
+    },
+    {
+      "en": "I learn by building. My projects on GitHub are a desktop browser on Electron, a self-development tracker that works offline, an anti-fraud dashboard made for a hackathon and an encyclopedia on Next.js. Each one taught me a different part of the craft: architecture, testing, performance, content.",
+      "ru": "Я учусь на практике. Мои проекты на GitHub — настольный браузер на Electron, трекер саморазвития, который работает офлайн, антифрод-панель для хакатона и энциклопедия на Next.js. Каждый научил меня отдельной части ремесла: архитектуре, тестированию, производительности, работе с контентом.",
+      "uz": "Men amaliyotda oʻrganaman. GitHub’dagi loyihalarim — Electron’dagi desktop brauzer, oflayn ishlaydigan oʻz-oʻzini rivojlantirish trekeri, xakaton uchun antifrod paneli va Next.js’dagi ensiklopediya. Har biri kasbning alohida qismini oʻrgatdi: arxitektura, testlash, unumdorlik, kontent bilan ishlash."
+    },
+    {
+      "en": "Artificial intelligence interests me as a material for interfaces: local models, AI sidebars, explanations a person can check. I keep trying new tools and keep what makes the product better.",
+      "ru": "Искусственный интеллект интересует меня как материал для интерфейсов: локальные модели, AI-панели, объяснения, которые человек может проверить. Я постоянно пробую новые инструменты и оставляю те, что делают продукт лучше.",
+      "uz": "Sunʼiy intellekt meni interfeyslar uchun material sifatida qiziqtiradi: lokal modellar, AI-panellar, inson tekshira oladigan tushuntirishlar. Doim yangi vositalarni sinab koʻraman va mahsulotni yaxshilaydiganlarini qoldiraman."
+    }
+  ],
+  "goals": {
+    "en": "Grow into a strong frontend engineer, ship products that people actually use and bring AI features into interfaces with care.",
+    "ru": "Вырасти в сильного frontend-инженера, выпускать продукты, которыми действительно пользуются, и аккуратно встраивать AI-функции в интерфейсы.",
+    "uz": "Kuchli frontend muhandis boʻlib yetishish, odamlar haqiqatan foydalanadigan mahsulotlar chiqarish va AI imkoniyatlarini interfeyslarga puxta joriy etish."
+  },
+  "interests": [
+    { "en": "Frontend development", "ru": "Frontend-разработка", "uz": "Frontend dasturlash" },
+    { "en": "Modern web technologies", "ru": "Современные веб-технологии", "uz": "Zamonaviy veb-texnologiyalar" },
+    { "en": "Artificial intelligence", "ru": "Искусственный интеллект", "uz": "Sunʼiy intellekt" },
+    { "en": "Building my own applications", "ru": "Разработка собственных приложений", "uz": "Oʻz ilovalarimni yaratish" },
+    { "en": "Hackathons", "ru": "Хакатоны", "uz": "Xakatonlar" }
+  ],
+  "languages": [],
+  "education": {
+    "en": "Frontend development, PROWEB",
+    "ru": "Frontend-разработка, PROWEB",
+    "uz": "Frontend dasturlash, PROWEB"
+  },
+  "location": null,
+  "photo": "",
+  "cvFile": "",
+  "githubUsername": "Bahrom787"
+}

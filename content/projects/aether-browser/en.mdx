@@ -1,0 +1,71 @@
+## The problem
+
+In most browsers the interface is a given. You can change a theme, but not where the tabs live, how much of the chrome is visible or what the start page is made of. Deeper changes mean extensions or hacks that break with the next update.
+
+## Goal
+
+Build a desktop browser for Windows and macOS on Electron and Chromium where the layout, the look and the interface modes are ordinary settings — without ever switching off the protections that Chromium gives to web pages.
+
+## My role
+
+<Role />
+
+## Tech stack
+
+<Stack />
+
+## Architecture
+
+The code is divided by Electron process type, with shared pure TypeScript used everywhere:
+
+- **Main process** — windows, tabs, sessions, storage, IPC, AI requests and updates.
+- **Preload** — small typed bridges for the browser UI and for the internal pages.
+- **Renderer** — the browser chrome (tabs, address bar, sidebars, palette) and the internal `aether://` pages, both in React.
+- **Shared** — types, the settings schema, themes, commands, URL rules, fuzzy search and the IPC contract.
+
+Each tab is a `WebContentsView`. The UI does not draw web pages: it measures where they belong and sends the main process a rectangle per visible tab. `BrowserModel` is the single source of truth for tabs, groups, workspaces, profiles and splits; every change produces a snapshot that is broadcast to the UI and saved for session restore. History, bookmarks, permissions, downloads and settings are stored in SQLite through `node:sqlite` with WAL mode and migrations.
+
+## Main features
+
+<Features />
+
+## Technical challenges
+
+- **Native views always draw above HTML.** A palette or a menu cannot simply be placed over a page. For these, the UI asks the main process for a screenshot of the visible tabs, shows it and hides the real views until the panel closes.
+- **A panel that must stay live.** The extensions panel is the exception: it is a native view of its own, raised above the tabs after each layout, so it works in every interface mode without leaving full screen.
+- **Auto-hide when the page covers the UI.** In Immersive and Pure modes the cursor is watched from the main process, because the page view covers the interface. Esc twice and the exit shortcut always bring the interface back.
+- **Shortcuts a page cannot steal.** Shortcuts are matched in the main process before the page sees the key, so they work while a web page has focus.
+
+## Decisions
+
+- **Security settings are not negotiable.** Sandbox, context isolation, no Node.js integration and web security stay on, the developer tools included. ESLint rules block code that tries to turn them off.
+- **IPC is checked by sender.** The browser UI and the internal pages each get a fixed list of channels; web pages get none.
+- **AI keys never reach a renderer.** AI requests go from the main process and keys are encrypted with the system keychain (Electron `safeStorage`). Page text is sent only when the user chooses to include it.
+- **Own lightweight effects.** Liquid Glass is `backdrop-filter` plus an SVG refraction layer, and the background is a small WebGL shader with a CSS fallback, instead of libraries that load from a CDN or bring three.js.
+- **SQLite without native modules.** `node:sqlite` is built into the Node.js inside Electron, so nothing has to be rebuilt for each platform and architecture.
+- **Updates only on request.** Nothing downloads or installs on its own.
+
+## Screenshots
+
+<Gallery />
+
+## Results and testing
+
+<Results />
+
+Typecheck and ESLint run together with the unit tests. The end-to-end tests drive the real application window, including a sample MV3 extension that records which `chrome.*` APIs its popup can use.
+
+## Current status
+
+<Status />
+
+## What's next
+
+- Check the builds on real Windows and macOS machines: Mica and Acrylic, Snap Layouts, macOS vibrancy and traffic lights.
+- Code signing, notarisation and an update feed. They are not configured on purpose until there are certificates.
+- The interface is in English only for now.
+- A tab moved to another workspace keeps the profile it was opened in.
+
+## Links
+
+<Links />

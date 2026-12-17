@@ -1,0 +1,67 @@
+## The problem
+
+Daily self-development is spread across many apps: one for tasks, one for habits, another for sleep, water or a focus timer. Most of them want an account and keep your records on someone else's server. When the connection is gone, so is the tracker.
+
+## Goal
+
+One tracker for the things you do every day that works without an account and without the internet, on a computer and on a phone, with data that never leaves the device.
+
+## My role
+
+<Role />
+
+## Tech stack
+
+<Stack />
+
+## Architecture
+
+SelfDev exists in two forms that share one data format.
+
+- **Desktop app** on Python and Flet. `main.py` holds the shell and navigation, each section is a module in `pages/`, `ui.py` has the shared interface pieces and `storage.py` reads and writes a single local file, `data.json`.
+- **Web app (PWA)** in `web/`, written in plain JavaScript with no framework and no build step: `index.html`, `app.js`, `style.css`, a service worker and a manifest. Data lives in the browser of the device.
+
+A GitHub Actions workflow checks the JavaScript, runs the smoke test and only then builds and publishes the site to GitHub Pages. The PWA opens at the root and a separate Flet build for the browser is available under `/flet/`.
+
+## Main features
+
+<Features />
+
+## Why it is useful
+
+Everything is on one screen: today's tasks, a quick Pomodoro start, and tiles for water, sleep, habits, goals and the diary. There is nothing to sign up for. The app installs from the browser on iPhone, Android and desktop, opens without a connection, and a backup made on one device restores on another.
+
+## Technical challenges
+
+- **Not losing a person's records.** After every save a second file, `data.backup.json`, keeps the last correct version. If `data.json` cannot be read, the app sets it aside as `data.corrupt-<date-time>.json`, shows a message and loads the backup.
+- **A restore that cannot make things worse.** A backup file is checked before restoring. An unsuitable file leaves the current records untouched.
+- **Changing the data format without breaking old records.** Sleep is stored to the half hour and shown as "7 h 30 min", while older records with whole hours still open as before.
+- **Updating an offline app.** The service worker cache is versioned by commit in CI, so a new release replaces the cached one after the app is reopened.
+
+## Decisions
+
+- **Local first.** No server, no account. The cost is honest: there is no sync between devices except through a backup file.
+- **A web version without Python.** The Flet build makes the browser download Python and opens slowly, so the main web version is a separate plain-JavaScript PWA.
+- **Effects without new dependencies.** The bento grid, the running border on the timer and the quote ticker are made with what Flet and CSS already provide.
+- **Less motion on request.** Animations switch off when the system asks for reduced motion, and there is the same switch in Settings.
+
+## Screenshots
+
+<Gallery />
+
+## Results and testing
+
+<Results />
+
+## Current status
+
+<Status />
+
+## What's next
+
+- Alarms on a phone work only while the app is open. Background notifications and an alarm sound for a closed app are not supported yet.
+- Native builds for Android and iOS are described in the README but need an app identifier and signing before they can be published.
+
+## Links
+
+<Links />

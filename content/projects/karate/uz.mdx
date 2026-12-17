@@ -1,0 +1,68 @@
+## Muammo
+
+Internetdagi karate haqidagi rus tilidagi materiallar parcha-parcha. Afsonalar fakt sifatida aytiladi, bitta kata besh xil yoziladi, manbalar esa kamdan-kam koʻrsatiladi. Texnika yoki anʼana qayerdan kelganini tushunmoqchi boʻlgan oʻquvchi uchun har kuni oʻqiydigan ishonchli narsa yoʻq.
+
+## Maqsad
+
+Yapon karatesining ikki uslubi — Shotokan (松濤館) va Kyokushinkai (極真会) — boʻyicha kundalik oʻqish uchun kutubxona. Eng muhimi — ishonchlilik: har bir fikr manbaga havola bilan berilgan, afsonalar va bahsli maʼlumotlar belgilangan. Roʻyxatdan oʻtish, reytinglar, testlar, oʻyinlar, AI va ijtimoiy funksiyalar ataylab qoʻshilmagan.
+
+## Mening rolim
+
+<Role />
+
+## Texnologik stek
+
+<Stack />
+
+## Arxitektura
+
+Sayt — Next.js App Router ilovasining toʻliq statik eksporti.
+
+- **Kontent** — MDX: `content/<boʻlim>/<slug>.mdx` va har bir boʻlim uchun `_index.mdx` kirish matni. Maqolalar yigʻish vaqtida kompilyatsiya qilinadi.
+- **Maʼlumotnoma maʼlumotlari** — JSON: `data/terminology/*.json` ichidagi lugʻat va `data/timeline.json` ichidagi voqealar.
+- **Qidiruv** — Pagefind. Indeks yigʻishdan keyin tayyor HTML sahifalar boʻyicha quriladi va toʻliq brauzerda ishlaydi.
+- **Oflayn oʻqish**ni koʻrilgan sahifalar va sevimlilarni keshlaydigan service worker taʼminlaydi.
+- **Tekshiruvlar** — skriptlar: kontentni tekshirish, buzilgan havolalarni qidirish, materiallar reyestri va shrift toʻplamlarini yigʻish.
+
+## Asosiy funksiyalar
+
+<Features />
+
+## Ensiklopediya konsepsiyasi
+
+Material oʻquvchi mavzu bilan tanishadigan tartibda tuzilgan: umumiy tarix, soʻng har bir uslub, keyin bunkay, kihon, kumite va turishlar bilan kata katalogi, undan soʻng ustozlar, kamarlar, falsafa, tashkilotlar va musobaqa qoidalari. Tarixiy materiallar alohida arxiv va kutubxona boʻlimlariga chiqarilgan. Yapon atamalari ierogliflar bilan yozilgan va lugʻatga jamlangan: oʻquvchi 型 va “kata”ni yonma-yon koʻradi hamda istalgan yozilishi boʻyicha topa oladi.
+
+## Texnik qiyinchiliklar
+
+- **Yapon shriftlari.** Yapon shriftlarini odatiy usulda ulash taxminan 200 KB bloklovchi CSS qoʻshardi. Endi skript faqat saytda haqiqatan ishlatiladigan belgilardan iborat toʻplamlarni yigʻadi.
+- **Bitta nom — koʻp yozilish.** Шотокан, Сётокан, Shotokan va 松濤館 — bitta soʻz. Qidiruv sinonimlar jadvalidan foydalanadi va maqola har qanday variant boʻyicha topiladi.
+- **Katta hajmda ishonchlilik.** Har bir maqolaning holati bor — tekshirilgan, qisman tekshirilgan yoki qoralama, — avtomatik yaratiladigan reyestr esa boʻlimlar boʻyicha maqolalar va manbalarni sanaydi. Maxsus bloklar afsona, bahsli maʼlumot yoki hali tekshirilishi kerak boʻlgan fikrni belgilaydi.
+- **400 ta maqoladagi havolalar.** Yigʻishdan keyin buzilgan ichki havolalar va yakorlarni topadigan tekshiruv ishga tushadi.
+
+## Qabul qilingan qarorlar
+
+- **Statik va yengil.** Ogʻir klient kutubxonalari yoʻq, faqat kichik komponentlar interaktiv. WebGL fonlar va “shisha” kutubxonalari koʻrib chiqildi va Lighthouse bahosini yuqori saqlash uchun kichik canvas gradient hamda CSS bilan almashtirildi.
+- **Rasmlar faqat aniq litsenziya bilan.** Jamoat mulki yoki erkin litsenziyalar, muallif va manba koʻrsatilgan holda. Mualliflik huquqi bilan himoyalangan kitob matnlari, muqovalar va fotosuratlar eʼlon qilinmaydi.
+- **Oʻqish birinchi oʻrinda.** Taxminan 68 belgili satr, sozlanadigan shrift, yorugʻ “vasi qogʻozi” va qorongʻi mavzular hamda manba havolalarini saqlaydigan chop etish uslublari.
+
+## Skrinshotlar
+
+<Gallery />
+
+## Natijalar va testlash
+
+<Results />
+
+## Joriy holat
+
+<Status />
+
+## Keyingi qadamlar
+
+- “Qisman tekshirilgan” holatidagi maqolalarni “tekshirilgan” darajasiga yetkazish.
+- Rasmlar qoʻshish: keraklilar roʻyxati `docs/images-todo` ichida.
+- Saytni nashr etish va vaqtinchalik manzil oʻrniga haqiqiy manzilini koʻrsatish.
+
+## Havolalar
+
+<Links />

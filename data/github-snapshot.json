@@ -1,0 +1,296 @@
+{
+  "username": "Bahrom787",
+  "fetchedAt": "2026-12-17T17:10:00Z",
+  "source": "github-api",
+  "publicRepos": 22,
+  "followers": 0,
+  "repos": [
+    {
+      "name": "Portfolio-ME",
+      "description": null,
+      "url": "https://github.com/Bahrom787/Portfolio-ME",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-17T16:59:02Z",
+      "pushedAt": "2026-12-17T16:59:04Z"
+    },
+    {
+      "name": "AETHER-BROWSER",
+      "description": null,
+      "url": "https://github.com/Bahrom787/AETHER-BROWSER",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-16T04:32:06Z",
+      "pushedAt": "2026-12-17T08:24:26Z"
+    },
+    {
+      "name": "TEXTIME",
+      "description": null,
+      "url": "https://github.com/Bahrom787/TEXTIME",
+      "homepage": "https://textime.vercel.app",
+      "language": "JavaScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-05-13T16:41:22Z",
+      "pushedAt": "2026-12-17T01:53:04Z"
+    },
+    {
+      "name": "KARATE",
+      "description": null,
+      "url": "https://github.com/Bahrom787/KARATE",
+      "homepage": null,
+      "language": "MDX",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-16T18:54:59Z",
+      "pushedAt": "2026-12-17T00:47:54Z"
+    },
+    {
+      "name": "AI-Finance",
+      "description": null,
+      "url": "https://github.com/Bahrom787/AI-Finance",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-15T15:44:56Z",
+      "pushedAt": "2026-12-15T19:12:14Z"
+    },
+    {
+      "name": "itlearn",
+      "description": null,
+      "url": "https://github.com/Bahrom787/itlearn",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-14T19:03:28Z",
+      "pushedAt": "2026-12-15T16:07:22Z"
+    },
+    {
+      "name": "ai-IELTS",
+      "description": null,
+      "url": "https://github.com/Bahrom787/ai-IELTS",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-14T18:40:41Z",
+      "pushedAt": "2026-12-15T14:50:21Z"
+    },
+    {
+      "name": "ai-code-editor",
+      "description": null,
+      "url": "https://github.com/Bahrom787/ai-code-editor",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-14T18:34:30Z",
+      "pushedAt": "2026-12-14T18:35:29Z"
+    },
+    {
+      "name": "Selfdev",
+      "description": null,
+      "url": "https://github.com/Bahrom787/Selfdev",
+      "homepage": null,
+      "language": "Python",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-08-24T20:18:05Z",
+      "pushedAt": "2026-12-14T14:32:46Z"
+    },
+    {
+      "name": "hackaton",
+      "description": null,
+      "url": "https://github.com/Bahrom787/hackaton",
+      "homepage": null,
+      "language": "Python",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-12-13T05:29:14Z",
+      "pushedAt": "2026-12-13T10:02:48Z"
+    },
+    {
+      "name": "October-25",
+      "description": null,
+      "url": "https://github.com/Bahrom787/October-25",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-10-18T17:24:58Z",
+      "pushedAt": "2026-10-24T16:33:10Z"
+    },
+    {
+      "name": "ProjectS",
+      "description": null,
+      "url": "https://github.com/Bahrom787/ProjectS",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-09-24T11:25:49Z",
+      "pushedAt": "2026-09-24T11:43:54Z"
+    },
+    {
+      "name": "Congratulations",
+      "description": null,
+      "url": "https://github.com/Bahrom787/Congratulations",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-09-17T11:05:02Z",
+      "pushedAt": "2026-09-17T11:07:02Z"
+    },
+    {
+      "name": "GreenMarket-Stage1",
+      "description": null,
+      "url": "https://github.com/Bahrom787/GreenMarket-Stage1",
+      "homepage": "https://green-market-stage1.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2026-08-09T20:01:55Z",
+      "pushedAt": "2026-09-09T02:21:19Z"
+    },
+    {
+      "name": "street-88",
+      "description": null,
+      "url": "https://github.com/Bahrom787/street-88",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2025-10-17T14:06:50Z",
+      "pushedAt": "2025-10-17T14:15:50Z"
+    },
+    {
+      "name": "Food",
+      "description": null,
+      "url": "https://github.com/Bahrom787/Food",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2025-10-12T14:21:32Z",
+      "pushedAt": "2025-10-17T14:13:10Z"
+    },
+    {
+      "name": "projects-",
+      "description": "for my diplom",
+      "url": "https://github.com/Bahrom787/projects-",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2025-10-09T17:52:18Z",
+      "pushedAt": "2025-10-09T17:52:19Z"
+    },
+    {
+      "name": "weather-",
+      "description": null,
+      "url": "https://github.com/Bahrom787/weather-",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2025-09-16T15:17:43Z",
+      "pushedAt": "2025-09-16T15:17:43Z"
+    },
+    {
+      "name": "nike1930",
+      "description": null,
+      "url": "https://github.com/Bahrom787/nike1930",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "fork": true,
+      "createdAt": "2025-03-11T15:39:00Z",
+      "pushedAt": "2025-03-14T15:26:08Z"
+    },
+    {
+      "name": "grayson",
+      "description": null,
+      "url": "https://github.com/Bahrom787/grayson",
+      "homepage": "https://bahrom787.github.io/grayson/",
+      "language": "HTML",
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2025-03-11T14:52:15Z",
+      "pushedAt": "2025-03-11T14:55:55Z"
+    },
+    {
+      "name": "proweb",
+      "description": null,
+      "url": "https://github.com/Bahrom787/proweb",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2025-03-11T14:50:14Z",
+      "pushedAt": "2025-03-11T14:50:15Z"
+    },
+    {
+      "name": "BEK",
+      "description": null,
+      "url": "https://github.com/Bahrom787/BEK",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "fork": false,
+      "createdAt": "2024-04-25T13:17:24Z",
+      "pushedAt": "2024-04-25T13:17:24Z"
+    }
+  ],
+  "commits": [
+    {
+      "repo": "TEXTIME",
+      "sha": "7ede3be084b58b52cd43732e721b3b38b21ad9ad",
+      "message": "Chat: branding answer without the repeated sentence",
+      "date": "2026-12-17T00:54:49Z",
+      "url": "https://github.com/Bahrom787/TEXTIME/commit/7ede3be084b58b52cd43732e721b3b38b21ad9ad"
+    },
+    {
+      "repo": "KARATE",
+      "sha": "388cd7130c883c65be7dfc276a05ea0b166ac69f",
+      "message": "Содержание: статьи по 18 разделам, словарь терминов, хронология, реестр источников",
+      "date": "2026-12-16T19:52:40Z",
+      "url": "https://github.com/Bahrom787/KARATE/commit/388cd7130c883c65be7dfc276a05ea0b166ac69f"
+    },
+    {
+      "repo": "AETHER-BROWSER",
+      "sha": "aad6248673545f1db7b51d5a06cbefc520f1f88f",
+      "message": "Add a floating extensions panel that works in every interface mode",
+      "date": "2026-12-16T17:19:43Z",
+      "url": "https://github.com/Bahrom787/AETHER-BROWSER/commit/aad6248673545f1db7b51d5a06cbefc520f1f88f"
+    },
+    {
+      "repo": "AETHER-BROWSER",
+      "sha": "c101c36168383470194f13f09b1df3023371720d",
+      "message": "README: record what CI has verified",
+      "date": "2026-12-16T06:32:11Z",
+      "url": "https://github.com/Bahrom787/AETHER-BROWSER/commit/c101c36168383470194f13f09b1df3023371720d"
+    },
+    {
+      "repo": "AI-Finance",
+      "sha": "b1dfab240cc4fc9520e2a10c14e1909229236bd9",
+      "message": "deploy: Vercel Services config, Neon-ready DB settings, auto-migrations on start",
+      "date": "2026-12-15T19:12:12Z",
+      "url": "https://github.com/Bahrom787/AI-Finance/commit/b1dfab240cc4fc9520e2a10c14e1909229236bd9"
+    },
+    {
+      "repo": "itlearn",
+      "sha": "6f609323fe2b69f272a5cf59ccd7505250bae46d",
+      "message": "ITLearn: interactive programming school with an AI tutor",
+      "date": "2026-12-15T16:07:19Z",
+      "url": "https://github.com/Bahrom787/itlearn/commit/6f609323fe2b69f272a5cf59ccd7505250bae46d"
+    }
+  ],
+  "activity": {}
+}

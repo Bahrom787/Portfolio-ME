@@ -1,0 +1,76 @@
+## Muammo
+
+Toʻlov xizmati har bir operatsiya boʻyicha qaror qabul qilishi kerak: oʻtkazib yuborish, mijozdan tasdiq soʻrash yoki bloklash. Xakaton maʼlumotlarida belgilar umuman yoʻq edi: 1-bosqichda 454 883 ta, 2-bosqichda 98 470 ta operatsiya va oʻnta shikoyat matni. Firibgarlik kamdan-kam hollarda bitta gʻalati toʻlovga oʻxshaydi. U ketma-ket keladi va hisoblar tarmogʻi orqali oʻtadi, bitta yirik summa esa koʻpincha oddiy xarid boʻladi.
+
+## Maqsad
+
+Har bir operatsiyaga 0 dan 100 gacha Risk Score va uchta xavf darajasidan birini berish, `transaction_id,is_fraud` formatidagi yakuniy CSV faylni shakllantirish hamda har bir qarorni tushunarli qilish — paneldagi tahlilchiga ham, bildirishnomadagi mijozga ham.
+
+## Mening rolim
+
+<Role />
+
+## Texnologik stek
+
+<Stack />
+
+## Arxitektura
+
+Backend — konveyer kabi ishlaydigan servislarga boʻlingan FastAPI ilovasi:
+
+1. `data_loader` ustunlarni tekshiradi, `sender_id` / `receiver_id` kabi muqobil nomlar, sanalar, boʻsh qiymatlar va takrorlarni qayta ishlaydi.
+2. `feature_engineering` mijoz profilini (log-summaning medianasi va MAD, 95-persentil, tungi operatsiyalar ulushi) hamda 1 soat, 24 soat va 7 kunlik tezlik oynalarini quradi.
+3. `graph_analysis` NetworkX yordamida oʻtkazmalar grafini quradi va pul yechib olish tarmoqlarini qidiradi.
+4. `risk_scoring` Isolation Forest’ni (150 ta daraxt, 37 ta belgi) ishga tushiradi, 19 ta vaznli signalni bahoga jamlaydi va xavfni ±3 soat ichidagi epizodlarga tarqatadi.
+5. `ai_service` OpenAI-mos API’dan tushuntirish soʻraydi — kesh, qayta urinishlar va lokal zaxira rejim bilan.
+
+React’dagi interfeysni (Vite, Recharts, d3-force) shu backend’ning oʻzi uzatadi. Click bildirishnomalari backend’dan brauzerga Server-Sent Events orqali keladi. `solution.ipynb` daftari yakuniy CSV’ni baytma-bayt qayta hosil qiladi.
+
+## Asosiy funksiyalar
+
+<Features />
+
+## Texnik qiyinchiliklar
+
+- **Belgilar yoʻq — koʻrsatkich ham yoʻq.** Rasmiy F2 ni tashkilotchilar hisoblaydi. Proksi sifatida qoʻlda tekshiruvda topilgan 10 ta shikoyatdagi 26 ta operatsiya ishlatildi. Ular algoritmda qatnashmaydi va faqat maʼlum epizodlar ushlanayotganini koʻrsatadi.
+- **Oddiy summali oʻtkazmalar.** “Drop” hisobiga oddiy summani oʻtkazishni xulq-atvor qoidalari koʻrmaydi. Tarmoq detektori uni tuzilma boʻyicha topadi: jabrlanuvchi → drop → yigʻuvchi → soxta doʻkon.
+- **455 ming qatordagi vaqt oynalari.** Oyna kaliti 2⁵³ dan oshib ketib, ayrim oynalarni ±4 soniyagacha surardi. Kalit qayta qurildi, oynalar 3 000 ta tasodifiy qatorda toʻliq hisoblash bilan solishtirildi.
+- **Raqamlarni oʻylab topadigan AI.** Model tushuntirishga mavjud boʻlmagan summani yozishi mumkin. AI javobidagi har bir raqam operatsiya faktlari bilan solishtiriladi; bittasi mos kelmasa, lokal tushuntirish ishlatiladi.
+- **Faqat 2-bosqichda paydo boʻladigan maydonlar.** 2-bosqich imitatsiyasida “yangi qurilma” signali 8 773 marta notoʻgʻri ishladi. Endi qiymat faqat mijozda shu maydon boʻyicha kamida uchta oldingi yozuv boʻlsa, yangi hisoblanadi.
+
+## Qabul qilingan qarorlar
+
+- **AI tushuntiradi, model qaror qiladi.** AI Risk Score yoki darajani oʻzgartira olmaydi. Shunda natija takrorlanuvchan boʻlib qoladi.
+- **Bitta zaif signal firibgarlik emas.** Faqat bitta kuchli signal ishlasa, baho 0,6 ga koʻpaytiriladi: yirik summaning oʻzi hech narsani isbotlamaydi.
+- **Bloklash oʻrniga tasdiqlash.** Tarmoqdan tashqaridagi qabul qiluvchiga oʻtkazma SMS orqali tasdiqlashga yuboriladi, chunki odamlar haqiqatan ham yaqinlariga pul yuboradi.
+- **Chegaralar — sozlamalar.** Sukut boʻyicha darajalar 30 va 50 da almashadi; ularni interfeysda oʻzgartirish mumkin, qayta hisoblash darhol bajariladi.
+- **Interfeysda sof CSS.** Ikkala mavzuning tokenlari bitta uslublar jadvalida; Number Ticker, Border Beam va Spotlight Card effektlari qoʻshimcha kutubxonalarsiz CSS va React’da qayta yaratilgan.
+
+## Skrinshotlar
+
+<Gallery />
+
+## Natijalar va testlash
+
+Bu yerda uch xil narsa alohida koʻrsatilgan: maʼlumotlarni qayta ishlash nima bergani, texnik testlar nimani tekshirishi va tasniflash sifati haqida nima maʼlumligi.
+
+<Results />
+
+Daftar ikki marta ishga tushirildi, uning CSV fayli backend’niki bilan SHA-256 boʻyicha mos keladi. Yangi virtual muhitdagi toza oʻrnatish tahlilni oʻzi boshlaydi va oʻsha tekshiruvlardan oʻtadi.
+
+## Joriy holat
+
+<Status />
+
+## Keyingi qadamlar
+
+Bular vaʼdalar emas, ochiq savollar:
+
+- Haqiqiy F2 hali ham nomaʼlum. Bloklash chegarasini liderbord boʻyicha tanlash kerak.
+- Signallar vaznlari ekspert bahosi bilan tanlangan. Ablyatsiya har birining foydali ekanini koʻrsatadi, lekin optimal ekanini emas.
+- Log maydonlari boʻyicha signallar faqat sintetik imitatsiyada tekshirilgan: 1-bosqich maʼlumotlarida bunday maydonlar yoʻq.
+- Mijoz profillari butun davr boʻyicha quriladi. Bu onlayn emas, paketli skoring.
+
+## Havolalar
+
+<Links />

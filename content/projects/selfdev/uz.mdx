@@ -1,0 +1,67 @@
+## Muammo
+
+Kundalik oʻz-oʻzini rivojlantirish koʻplab ilovalarga tarqalib ketgan: biri vazifalar uchun, boshqasi odatlar uchun, yana biri uyqu, suv yoki fokus taymeri uchun. Ularning koʻpchiligi akkaunt talab qiladi va yozuvlaringizni begona serverda saqlaydi. Aloqa uzilsa — treker ham yoʻq.
+
+## Maqsad
+
+Har kuni qiladigan ishlaringiz uchun akkauntsiz va internetsiz, kompyuterda ham, telefonda ham ishlaydigan, maʼlumotlari esa qurilmadan hech qachon chiqmaydigan yagona treker.
+
+## Mening rolim
+
+<Role />
+
+## Texnologik stek
+
+<Stack />
+
+## Arxitektura
+
+SelfDev yagona maʼlumot formatiga ega ikki koʻrinishda mavjud.
+
+- **Desktop ilova** — Python va Flet’da. `main.py`da qobiq va navigatsiya, har bir boʻlim `pages/` ichidagi modul, `ui.py`da umumiy interfeys elementlari, `storage.py` esa bitta lokal `data.json` faylini oʻqiydi va yozadi.
+- **Veb-ilova (PWA)** — `web/` papkasida, freymvorksiz va yigʻishsiz sof JavaScript’da yozilgan: `index.html`, `app.js`, `style.css`, service worker va manifest. Maʼlumotlar qurilma brauzerida saqlanadi.
+
+GitHub Actions’dagi workflow JavaScript’ni tekshiradi, smoke-testni ishga tushiradi va shundan keyingina saytni yigʻib, GitHub Pages’ga joylaydi. PWA ildiz manzilda ochiladi, brauzer uchun alohida Flet yigʻilmasi esa `/flet/` manzilida mavjud.
+
+## Asosiy funksiyalar
+
+<Features />
+
+## Amaliy foydasi
+
+Hammasi bitta ekranda: bugungi vazifalar, Pomodoro’ni tez boshlash hamda suv, uyqu, odatlar, maqsadlar va kundalik plitkalari. Roʻyxatdan oʻtish shart emas. Ilova brauzerdan iPhone, Android va kompyuterga oʻrnatiladi, aloqasiz ochiladi, bir qurilmada olingan zaxira nusxa esa boshqasida tiklanadi.
+
+## Texnik qiyinchiliklar
+
+- **Insonning yozuvlarini yoʻqotmaslik.** Har bir saqlashdan keyin ikkinchi fayl — `data.backup.json` — oxirgi toʻgʻri versiyani saqlaydi. Agar `data.json` oʻqilmasa, ilova uni `data.corrupt-<sana-vaqt>.json` sifatida saqlab qoʻyadi, xabar koʻrsatadi va zaxira nusxani yuklaydi.
+- **Zarar keltira olmaydigan tiklash.** Zaxira fayli tiklashdan oldin tekshiriladi. Mos kelmaydigan fayl joriy yozuvlarni oʻzgartirmaydi.
+- **Eski yozuvlarni buzmasdan maʼlumot formatini oʻzgartirish.** Uyqu yarim soat aniqlikda saqlanadi va “7 soat 30 daqiqa” koʻrinishida koʻrsatiladi, butun soatli eski yozuvlar esa avvalgidek ochiladi.
+- **Oflayn ilovani yangilash.** Service worker keshi CI’da kommit boʻyicha versiyalanadi, shuning uchun yangi versiya ilova qayta ochilgandan soʻng keshdagisini almashtiradi.
+
+## Qabul qilingan qarorlar
+
+- **Avvalo lokal.** Server ham, akkaunt ham yoʻq. Buning halol narxi bor: qurilmalar oʻrtasida sinxronlash yoʻq, faqat zaxira fayli orqali.
+- **Python’siz veb-versiya.** Flet yigʻilmasi brauzerni Python’ni yuklashga majbur qiladi va sekin ochiladi, shuning uchun asosiy veb-versiya — sof JavaScript’dagi alohida PWA.
+- **Yangi bogʻliqliklarsiz effektlar.** Bento toʻri, taymerning yuguruvchi ramkasi va iqtiboslar tasmasi Flet va CSS imkoniyatlari bilan qilingan.
+- **Soʻrov boʻyicha kamroq animatsiya.** Tizim harakatni kamaytirishni soʻraganda animatsiyalar oʻchadi, sozlamalarda ham xuddi shunday oʻchirgich bor.
+
+## Skrinshotlar
+
+<Gallery />
+
+## Natijalar va testlash
+
+<Results />
+
+## Joriy holat
+
+<Status />
+
+## Keyingi qadamlar
+
+- Telefonda budilniklar faqat ilova ochiq turganda ishlaydi. Yopiq ilova uchun fon bildirishnomalari va budilnik ovozi hali qoʻllab-quvvatlanmaydi.
+- Android va iOS uchun nativ yigʻilmalar README’da tasvirlangan, ammo nashr qilish uchun ilova identifikatori va imzo kerak.
+
+## Havolalar
+
+<Links />

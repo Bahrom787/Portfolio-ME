@@ -1,0 +1,64 @@
+{
+  "aether-browser/icon": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      800,
+      1024
+    ]
+  },
+  "clickguard-ai/click-alert": {
+    "width": 660,
+    "height": 1088,
+    "widths": [
+      660
+    ]
+  },
+  "clickguard-ai/dashboard": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "clickguard-ai/graph": {
+    "width": 1380,
+    "height": 976,
+    "widths": [
+      800,
+      1380
+    ]
+  },
+  "clickguard-ai/transaction": {
+    "width": 3200,
+    "height": 2000,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "karate/cover": {
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "selfdev/desktop": {
+    "width": 1180,
+    "height": 820,
+    "widths": [
+      800,
+      1180
+    ]
+  },
+  "selfdev/mobile": {
+    "width": 390,
+    "height": 820,
+    "widths": [
+      390
+    ]
+  }
+}

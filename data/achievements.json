@@ -1,0 +1,17 @@
+{
+  "achievements": [
+    {
+      "id": "ihl-hackathon-2026",
+      "kind": "hackathon",
+      "date": "2026",
+      "title": { "en": "IHL Hackathon 2026 — participant", "ru": "IHL Hackathon 2026 — участник", "uz": "IHL Hackathon 2026 — ishtirokchi" },
+      "description": {
+        "en": "Submitted ClickGuard AI for both stages: 454,883 transactions analysed in stage 1 and 98,470 in stage 2. The final score is calculated by the organisers.",
+        "ru": "ClickGuard AI сдан на обоих этапах: 454 883 операции проанализированы на этапе 1 и 98 470 — на этапе 2. Итоговую оценку считают организаторы.",
+        "uz": "ClickGuard AI ikkala bosqichda topshirildi: 1-bosqichda 454 883 ta, 2-bosqichda 98 470 ta operatsiya tahlil qilindi. Yakuniy bahoni tashkilotchilar hisoblaydi."
+      },
+      "link": "/projects/clickguard-ai"
+    }
+  ],
+  "certificates": []
+}

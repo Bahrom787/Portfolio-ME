@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "homeTitle": "Bahrom — Frontend Developer & Creative Coder",
+    "homeDescription": "Portfolio of Bahrom, a frontend developer: projects with case studies, tech stack, GitHub activity and contacts.",
+    "projectsTitle": "Projects",
+    "projectsDescription": "Projects by Bahrom with source code on GitHub: an anti-fraud system, a desktop browser, a self-development tracker and an encyclopedia.",
+    "blogTitle": "Blog",
+    "blogDescription": "Notes on frontend development, artificial intelligence and building my own projects.",
+    "cvTitle": "CV",
+    "cvDescription": "CV of Bahrom, frontend developer: skills, projects and education on one printable page.",
+    "contactTitle": "Contact",
+    "contactDescription": "How to reach Bahrom: GitHub and other professional links."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "journey": "Journey",
+    "achievements": "Achievements",
+    "github": "GitHub",
+    "blog": "Blog",
+    "cv": "CV",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "main": "Main navigation",
+    "skip": "Skip to content"
+  },
+  "actions": {
+    "viewProjects": "View projects",
+    "contactMe": "Contact me",
+    "github": "GitHub",
+    "downloadCv": "Download CV",
+    "viewCv": "View CV",
+    "scroll": "Scroll down",
+    "viewCaseStudy": "View case study",
+    "sourceCode": "Source code",
+    "liveDemo": "Live demo",
+    "allProjects": "All projects",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "backToProjects": "All projects",
+    "backToBlog": "All posts",
+    "openFullscreen": "Open full screen"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "hero": {
+    "logo": "Bahrom — home"
+  },
+  "about": {
+    "title": "About me",
+    "name": "Name",
+    "direction": "Direction",
+    "education": "Education",
+    "interests": "Interests",
+    "languages": "Languages",
+    "goals": "Goals",
+    "location": "Location",
+    "photoAlt": "Portrait of Bahrom"
+  },
+  "skills": {
+    "title": "Tech stack",
+    "intro": "No percentages. Each technology is marked by how I use it, and the ones from my repositories link to the project that proves it.",
+    "usedIn": "Used in"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Things I designed and built. Every description is taken from the repository, and every number is one I can point to.",
+    "featured": "Selected work",
+    "more": "More projects",
+    "filterTech": "Technology",
+    "filterStatus": "Status",
+    "all": "All",
+    "empty": "No projects match these filters.",
+    "reset": "Reset filters",
+    "shown": "Shown",
+    "status": {
+      "active": "Active",
+      "in-development": "In development",
+      "completed": "Completed",
+      "archived": "Archived"
+    },
+    "cover": {
+      "artwork": "Project cover, not a screenshot",
+      "icon": "Application icon; screenshots have not been added yet"
+    },
+    "year": "Year"
+  },
+  "caseStudy": {
+    "role": "My role",
+    "stack": "Tech stack",
+    "features": "Main features",
+    "gallery": "Screenshots",
+    "galleryEmpty": "There are no screenshots of this project yet. They will appear here once real ones are added to the repository.",
+    "results": "Results and testing",
+    "resultsData": "What the data run produced",
+    "resultsTests": "Technical tests",
+    "resultsQuality": "Quality of the result",
+    "status": "Current status",
+    "links": "Links",
+    "onThisPage": "On this page",
+    "overview": "Overview",
+    "fallbackNotice": "The detailed text of this page is available in English."
+  },
+  "journey": {
+    "title": "Experience and education",
+    "experience": "Experience",
+    "education": "Education"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "certificates": "Certificates",
+    "viewCertificate": "View certificate",
+    "kinds": {
+      "hackathon": "Hackathon",
+      "education": "Education",
+      "course": "Course",
+      "project": "Project",
+      "award": "Award"
+    }
+  },
+  "github": {
+    "title": "GitHub",
+    "intro": "Public data from the official GitHub API. Nothing here is estimated.",
+    "repos": "Public repositories",
+    "stars": "Stars",
+    "followers": "Followers",
+    "languages": "Languages",
+    "languagesNote": "Main language of each public repository",
+    "recentRepos": "Recently updated",
+    "recentCommits": "Latest public commits",
+    "activity": "Public activity",
+    "activityNote": "Public events per day over the last 30 days",
+    "noLanguage": "Other",
+    "updated": "Updated",
+    "live": "Live from GitHub",
+    "saved": "Saved copy",
+    "loading": "Checking GitHub for newer data…",
+    "rateLimited": "GitHub's request limit is reached for now, so a saved copy is shown.",
+    "offline": "GitHub could not be reached, so a saved copy is shown.",
+    "refresh": "Refresh",
+    "viewProfile": "Open profile on GitHub",
+    "pushed": "Last push"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Notes on frontend development, artificial intelligence, local LLMs and what I learn while building.",
+    "empty": "There are no posts yet. The first one will appear here.",
+    "searchLabel": "Search posts",
+    "searchPlaceholder": "Search posts",
+    "allCategories": "All topics",
+    "noResults": "No posts match your search.",
+    "toc": "Contents",
+    "readingTime": "min read",
+    "draft": "Draft"
+  },
+  "cv": {
+    "title": "CV",
+    "summary": "Summary",
+    "skills": "Skills",
+    "projects": "Projects",
+    "education": "Education",
+    "experience": "Experience",
+    "languages": "Languages",
+    "contact": "Contact",
+    "print": "Print or save as PDF",
+    "printHint": "Opens your browser's print dialog, where you can choose “Save as PDF”.",
+    "portfolio": "Portfolio"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Have a role, a project or a question? Write to me.",
+    "ctaTitle": "Let's build something worth using",
+    "ctaText": "I'm open to frontend roles, freelance projects and hackathon teams.",
+    "links": "Where to find me",
+    "formTitle": "Send a message",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent. Thank you — I will reply by email.",
+    "error": "The message was not sent. Please try again or use one of the links.",
+    "errorNetwork": "No connection to the form service. Check your internet and try again.",
+    "invalidName": "Enter your name (at least 2 characters).",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidSubject": "Enter a subject (at least 3 characters).",
+    "invalidMessage": "Write a message of at least 10 characters.",
+    "noForm": "A contact form is not connected yet. Please use the links on this page.",
+    "copyValue": "Copy"
+  },
+  "palette": {
+    "open": "Search",
+    "title": "Search and commands",
+    "placeholder": "Search pages, projects and posts…",
+    "empty": "Nothing found.",
+    "pages": "Pages",
+    "projects": "Projects",
+    "posts": "Posts",
+    "actions": "Actions",
+    "toggleTheme": "Switch theme",
+    "switchTo": "Switch language to",
+    "copy": "Copy",
+    "hint": "to open search"
+  },
+  "footer": {
+    "built": "Designed and built by Bahrom.",
+    "source": "Source on GitHub"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not exist. It may have been moved or typed with a mistake.",
+    "home": "Go to the home page"
+  }
+}

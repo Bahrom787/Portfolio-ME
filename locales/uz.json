@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "homeTitle": "Bahrom — Frontend dasturchi va kreativ koder",
+    "homeDescription": "Frontend dasturchi Bahromning portfoliosi: batafsil tahlilli loyihalar, texnologik stek, GitHub faolligi va kontaktlar.",
+    "projectsTitle": "Loyihalar",
+    "projectsDescription": "Bahromning manba kodi GitHub’da ochiq loyihalari: antifrod tizimi, desktop brauzer, oʻz-oʻzini rivojlantirish trekeri va ensiklopediya.",
+    "blogTitle": "Blog",
+    "blogDescription": "Frontend dasturlash, sunʼiy intellekt va oʻz loyihalarimni yaratish haqida qaydlar.",
+    "cvTitle": "Rezyume",
+    "cvDescription": "Frontend dasturchi Bahromning rezyumesi: koʻnikmalar, loyihalar va taʼlim chop etishga qulay bitta sahifada.",
+    "contactTitle": "Aloqa",
+    "contactDescription": "Bahrom bilan qanday bogʻlanish mumkin: GitHub va boshqa professional havolalar."
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Men haqimda",
+    "skills": "Koʻnikmalar",
+    "projects": "Loyihalar",
+    "journey": "Tajriba",
+    "achievements": "Yutuqlar",
+    "github": "GitHub",
+    "blog": "Blog",
+    "cv": "Rezyume",
+    "contact": "Aloqa",
+    "menu": "Menyu",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "main": "Asosiy navigatsiya",
+    "skip": "Asosiy mazmunga oʻtish"
+  },
+  "actions": {
+    "viewProjects": "Loyihalarni koʻrish",
+    "contactMe": "Bogʻlanish",
+    "github": "GitHub",
+    "downloadCv": "Rezyumeni yuklab olish",
+    "viewCv": "Rezyumeni ochish",
+    "scroll": "Pastga aylantirish",
+    "viewCaseStudy": "Loyiha tahlili",
+    "sourceCode": "Manba kodi",
+    "liveDemo": "Demo",
+    "allProjects": "Barcha loyihalar",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "copyFailed": "Nusxalab boʻlmadi",
+    "close": "Yopish",
+    "previous": "Oldingi",
+    "next": "Keyingi",
+    "backToProjects": "Barcha loyihalar",
+    "backToBlog": "Barcha maqolalar",
+    "openFullscreen": "Toʻliq ekranda ochish"
+  },
+  "theme": {
+    "toggle": "Mavzuni almashtirish",
+    "light": "Yorugʻ mavzu",
+    "dark": "Qorongʻi mavzu"
+  },
+  "lang": {
+    "label": "Til"
+  },
+  "hero": {
+    "logo": "Bahrom — bosh sahifaga"
+  },
+  "about": {
+    "title": "Men haqimda",
+    "name": "Ism",
+    "direction": "Yoʻnalish",
+    "education": "Taʼlim",
+    "interests": "Qiziqishlar",
+    "languages": "Tillar",
+    "goals": "Maqsadlar",
+    "location": "Shahar",
+    "photoAlt": "Bahromning portreti"
+  },
+  "skills": {
+    "title": "Texnologik stek",
+    "intro": "Foizlarsiz. Har bir texnologiyada undan qanday foydalanishim koʻrsatilgan, repozitoriylarimdagi texnologiyalar esa buni tasdiqlovchi loyihaga olib boradi.",
+    "usedIn": "Qoʻllanilgan"
+  },
+  "projects": {
+    "title": "Loyihalar",
+    "intro": "Men loyihalagan va yigʻgan ishlar. Har bir tavsif repozitoriydan olingan, har bir raqamni tekshirish mumkin.",
+    "featured": "Tanlangan ishlar",
+    "more": "Boshqa loyihalar",
+    "filterTech": "Texnologiya",
+    "filterStatus": "Holat",
+    "all": "Barchasi",
+    "empty": "Bu filtrlarga mos loyiha yoʻq.",
+    "reset": "Filtrlarni tozalash",
+    "shown": "Koʻrsatilgan",
+    "status": {
+      "active": "Faol",
+      "in-development": "Ishlab chiqilmoqda",
+      "completed": "Yakunlangan",
+      "archived": "Arxivda"
+    },
+    "cover": {
+      "artwork": "Loyiha muqovasi, skrinshot emas",
+      "icon": "Ilova ikonkasi; skrinshotlar hali qoʻshilmagan"
+    },
+    "year": "Yil"
+  },
+  "caseStudy": {
+    "role": "Mening rolim",
+    "stack": "Texnologik stek",
+    "features": "Asosiy funksiyalar",
+    "gallery": "Skrinshotlar",
+    "galleryEmpty": "Bu loyihaning skrinshotlari hali yoʻq. Repozitoriyga haqiqiylari qoʻshilganda shu yerda paydo boʻladi.",
+    "results": "Natijalar va testlash",
+    "resultsData": "Maʼlumotlarni qayta ishlash natijalari",
+    "resultsTests": "Texnik testlar",
+    "resultsQuality": "Natija sifati",
+    "status": "Joriy holat",
+    "links": "Havolalar",
+    "onThisPage": "Ushbu sahifada",
+    "overview": "Umumiy koʻrinish",
+    "fallbackNotice": "Bu sahifaning batafsil matni ingliz tilida mavjud."
+  },
+  "journey": {
+    "title": "Tajriba va taʼlim",
+    "experience": "Tajriba",
+    "education": "Taʼlim"
+  },
+  "achievements": {
+    "title": "Yutuqlar",
+    "certificates": "Sertifikatlar",
+    "viewCertificate": "Sertifikatni ochish",
+    "kinds": {
+      "hackathon": "Xakaton",
+      "education": "Taʼlim",
+      "course": "Kurs",
+      "project": "Loyiha",
+      "award": "Mukofot"
+    }
+  },
+  "github": {
+    "title": "GitHub",
+    "intro": "Rasmiy GitHub API’dan olingan ochiq maʼlumotlar. Bu yerda taxminiy qiymatlar yoʻq.",
+    "repos": "Ochiq repozitoriylar",
+    "stars": "Yulduzlar",
+    "followers": "Obunachilar",
+    "languages": "Tillar",
+    "languagesNote": "Har bir ochiq repozitoriyning asosiy tili",
+    "recentRepos": "Yaqinda yangilangan",
+    "recentCommits": "Soʻnggi ochiq kommitlar",
+    "activity": "Ochiq faollik",
+    "activityNote": "Soʻnggi 30 kundagi kunlik ochiq hodisalar",
+    "noLanguage": "Boshqa",
+    "updated": "Yangilangan",
+    "live": "GitHub’dan olingan",
+    "saved": "Saqlangan nusxa",
+    "loading": "GitHub’da yangiroq maʼlumot bor-yoʻqligi tekshirilmoqda…",
+    "rateLimited": "GitHub soʻrovlar limiti hozircha tugagan, shuning uchun saqlangan nusxa koʻrsatilmoqda.",
+    "offline": "GitHub bilan bogʻlanib boʻlmadi, shuning uchun saqlangan nusxa koʻrsatilmoqda.",
+    "refresh": "Yangilash",
+    "viewProfile": "GitHub’da profilni ochish",
+    "pushed": "Soʻnggi push"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Frontend dasturlash, sunʼiy intellekt, lokal LLM’lar va ish jarayonida oʻrganganlarim haqida qaydlar.",
+    "empty": "Hozircha maqolalar yoʻq. Birinchisi shu yerda paydo boʻladi.",
+    "searchLabel": "Maqolalardan qidirish",
+    "searchPlaceholder": "Maqolalardan qidirish",
+    "allCategories": "Barcha mavzular",
+    "noResults": "Soʻrovingiz boʻyicha maqola topilmadi.",
+    "toc": "Mundarija",
+    "readingTime": "daqiqa oʻqish",
+    "draft": "Qoralama"
+  },
+  "cv": {
+    "title": "Rezyume",
+    "summary": "Qisqacha",
+    "skills": "Koʻnikmalar",
+    "projects": "Loyihalar",
+    "education": "Taʼlim",
+    "experience": "Tajriba",
+    "languages": "Tillar",
+    "contact": "Aloqa",
+    "print": "Chop etish yoki PDF sifatida saqlash",
+    "printHint": "Brauzerning chop etish oynasi ochiladi, u yerda “PDF sifatida saqlash”ni tanlash mumkin.",
+    "portfolio": "Portfolio"
+  },
+  "contact": {
+    "title": "Aloqa",
+    "intro": "Vakansiya, loyiha yoki savolingiz bormi? Menga yozing.",
+    "ctaTitle": "Keling, foydalanishga arziydigan narsa yarataylik",
+    "ctaText": "Frontend vakansiyalar, frilans loyihalar va xakaton jamoalari uchun ochiqman.",
+    "links": "Meni qayerdan topish mumkin",
+    "formTitle": "Xabar yuborish",
+    "name": "Ism",
+    "email": "Email",
+    "subject": "Mavzu",
+    "message": "Xabar",
+    "send": "Xabarni yuborish",
+    "sending": "Yuborilmoqda…",
+    "success": "Xabar yuborildi. Rahmat — email orqali javob beraman.",
+    "error": "Xabar yuborilmadi. Qayta urinib koʻring yoki havolalardan foydalaning.",
+    "errorNetwork": "Forma xizmati bilan aloqa yoʻq. Internetni tekshirib, qayta urinib koʻring.",
+    "invalidName": "Ismingizni kiriting (kamida 2 belgi).",
+    "invalidEmail": "Toʻgʻri email manzilini kiriting.",
+    "invalidSubject": "Mavzuni kiriting (kamida 3 belgi).",
+    "invalidMessage": "Kamida 10 belgili xabar yozing.",
+    "noForm": "Aloqa formasi hali ulanmagan. Iltimos, ushbu sahifadagi havolalardan foydalaning.",
+    "copyValue": "Nusxalash"
+  },
+  "palette": {
+    "open": "Qidiruv",
+    "title": "Qidiruv va buyruqlar",
+    "placeholder": "Sahifalar, loyihalar va maqolalardan qidirish…",
+    "empty": "Hech narsa topilmadi.",
+    "pages": "Sahifalar",
+    "projects": "Loyihalar",
+    "posts": "Maqolalar",
+    "actions": "Amallar",
+    "toggleTheme": "Mavzuni almashtirish",
+    "switchTo": "Tilni almashtirish:",
+    "copy": "Nusxalash",
+    "hint": "qidiruvni ochish uchun"
+  },
+  "footer": {
+    "built": "Dizayn va dasturlash — Bahrom.",
+    "source": "Manba kodi GitHub’da"
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Bunday manzil yoʻq. Sahifa koʻchirilgan yoki manzilda xato boʻlishi mumkin.",
+    "home": "Bosh sahifaga"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "levels": {
+    "core": {
+      "label": { "en": "Core stack", "ru": "Основной стек", "uz": "Asosiy stek" },
+      "hint": { "en": "What I work with most", "ru": "С чем работаю чаще всего", "uz": "Eng koʻp ishlatadiganlarim" }
+    },
+    "used": {
+      "label": { "en": "Used in projects", "ru": "Применял в проектах", "uz": "Loyihalarda qoʻllaganman" },
+      "hint": { "en": "Confirmed by code in my repositories", "ru": "Подтверждено кодом в моих репозиториях", "uz": "Repozitoriylarimdagi kod bilan tasdiqlangan" }
+    },
+    "exploring": {
+      "label": { "en": "Exploring", "ru": "Изучаю", "uz": "Oʻrganyapman" },
+      "hint": { "en": "Learning right now", "ru": "Изучаю сейчас", "uz": "Hozir oʻrganyapman" }
+    }
+  },
+  "categories": [
+    {
+      "id": "frontend",
+      "title": { "en": "Frontend", "ru": "Frontend", "uz": "Frontend" },
+      "items": [
+        { "name": "HTML5", "icon": "html5", "level": "core" },
+        { "name": "CSS3", "icon": "css", "level": "core" },
+        { "name": "React", "icon": "react", "level": "core", "projects": ["clickguard-ai", "aether-browser", "karate"] },
+        { "name": "Bootstrap", "icon": "bootstrap", "level": "core" },
+        { "name": "Next.js", "icon": "nextdotjs", "level": "used", "projects": ["karate"] },
+        { "name": "Tailwind CSS", "icon": "tailwindcss", "level": "used", "projects": ["aether-browser", "karate"] },
+        { "name": "Electron", "icon": "electron", "level": "used", "projects": ["aether-browser"] },
+        { "name": "PWA", "icon": "pwa", "level": "used", "projects": ["selfdev"] }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": { "en": "Backend", "ru": "Backend", "uz": "Backend" },
+      "items": [
+        { "name": "Node.js", "icon": "nodedotjs", "level": "core" },
+        { "name": "FastAPI", "icon": "fastapi", "level": "used", "projects": ["clickguard-ai"] }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": { "en": "Programming languages", "ru": "Языки программирования", "uz": "Dasturlash tillari" },
+      "items": [
+        { "name": "JavaScript", "icon": "javascript", "level": "core", "projects": ["selfdev", "clickguard-ai"] },
+        { "name": "Python", "icon": "python", "level": "core", "projects": ["clickguard-ai", "selfdev"] },
+        { "name": "TypeScript", "icon": "typescript", "level": "used", "projects": ["aether-browser", "karate"] }
+      ]
+    },
+    {
+      "id": "design",
+      "title": { "en": "UI/UX", "ru": "UI/UX", "uz": "UI/UX" },
+      "items": [{ "name": "Figma", "icon": "figma", "level": "core" }]
+    },
+    {
+      "id": "tools",
+      "title": { "en": "Developer tools", "ru": "Инструменты разработчика", "uz": "Dasturchi vositalari" },
+      "items": [
+        { "name": "Git", "icon": "git", "level": "core" },
+        { "name": "GitHub", "icon": "github", "level": "core" },
+        { "name": "Vite", "icon": "vite", "level": "used", "projects": ["clickguard-ai", "aether-browser"] },
+        { "name": "Vitest", "icon": "vitest", "level": "used", "projects": ["aether-browser"] },
+        { "name": "Playwright", "icon": "", "level": "used", "projects": ["aether-browser", "clickguard-ai"] },
+        { "name": "GitHub Actions", "icon": "githubactions", "level": "used", "projects": ["aether-browser", "selfdev"] }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": { "en": "Artificial intelligence", "ru": "Искусственный интеллект", "uz": "Sunʼiy intellekt" },
+      "items": [
+        { "name": "scikit-learn", "icon": "scikitlearn", "level": "used", "projects": ["clickguard-ai"] },
+        { "name": "pandas", "icon": "pandas", "level": "used", "projects": ["clickguard-ai"] },
+        { "name": "NetworkX", "icon": "", "level": "used", "projects": ["clickguard-ai"] },
+        { "name": "LLM APIs", "icon": "", "level": "used", "projects": ["clickguard-ai", "aether-browser"] },
+        { "name": "LM Studio", "icon": "lmstudio", "level": "used", "projects": ["aether-browser"] },
+        { "name": "Ollama", "icon": "ollama", "level": "used", "projects": ["aether-browser"] }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": { "en": "Databases", "ru": "Базы данных", "uz": "Maʼlumotlar bazalari" },
+      "items": [{ "name": "SQLite", "icon": "sqlite", "level": "used", "projects": ["aether-browser", "clickguard-ai"] }]
+    }
+  ]
+}
