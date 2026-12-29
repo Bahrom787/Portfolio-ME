@@ -21,6 +21,38 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+
+  # The same site in both places it can live: the root of a domain and the
+  # sub-folder of GitHub Pages (https://<owner>.github.io/<repo>/).
+  site:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: root
+            base: ""
+          - target: github-pages
+            base: /${{ github.event.repository.name }}
+    env:
+      NEXT_PUBLIC_BASE_PATH: ${{ matrix.base }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm run build
       # ubuntu-latest ships Google Chrome, which the end-to-end script uses.
       - run: npm run test:e2e
+      - if: matrix.target == 'github-pages'
+        run: npm run check:links
+      - if: matrix.target == 'github-pages'
+        run: npm run screenshots
+      - if: matrix.target == 'github-pages'
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: test-results/screenshots
+          retention-days: 14

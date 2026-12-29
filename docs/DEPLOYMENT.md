@@ -46,7 +46,9 @@ npm run test:e2e     # сквозные проверки в Chrome
 2. Откройте **Actions → Deploy to GitHub Pages → Run workflow**.
 3. Сайт появится по адресу `https://bahrom787.github.io/Portfolio-ME/`.
 
-Workflow сам обновляет GitHub-данные, задаёт подпапку `/Portfolio-ME` и адрес сайта.
+Workflow сам обновляет GitHub-данные, задаёт подпапку `/Portfolio-ME` и адрес сайта, а перед публикацией прогоняет сквозные проверки. Слияние pull request сайт не публикует.
+
+**Снять сайт с публикации:** **Settings → Pages**, меню **…** рядом с адресом сайта → **Unpublish site**.
 
 Контактная форма: добавьте `CONTACT_ENDPOINT` (и `CONTACT_ACCESS_KEY` для Web3Forms) в **Settings → Secrets and variables → Actions → Variables**.
 
@@ -69,6 +71,7 @@ on:
 ### Ограничения GitHub Pages
 
 - Заголовки из `vercel.json` не применяются: GitHub Pages не позволяет задавать свои HTTP-заголовки.
+- `robots.txt` поисковики читают только в корне домена, а сайт лежит в подпапке. Поэтому адрес карты сайта `https://bahrom787.github.io/Portfolio-ME/sitemap.xml` нужно один раз добавить в [Google Search Console](https://search.google.com/search-console).
 - Серверных функций нет. Сайту они и не нужны: форма отправляется во внешний сервис, GitHub-данные читаются при сборке и в браузере.
 
 ## Сборка вручную для другого хостинга

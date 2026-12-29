@@ -16,9 +16,19 @@ interface ProjectCardProps {
   className?: string;
 }
 
-function Cover({ project, priority }: { project: ProjectCardData; priority?: boolean }) {
+function Cover({ project, labels, priority }: { project: ProjectCardData; labels: CardLabels; priority?: boolean }) {
   const cover = project.cover;
-  if (!cover) return null;
+  if (!cover) {
+    // No picture to show: the initials keep the grid even and the label says why.
+    return (
+      <div className="relative grid aspect-[16/10] place-items-center overflow-hidden border-b border-line bg-[radial-gradient(80%_90%_at_50%_0%,rgb(82_113_255/0.28),transparent_70%)]">
+        <span aria-hidden className="font-display text-7xl font-semibold tracking-tight text-text/70">
+          {project.initials}
+        </span>
+        <p className="absolute inset-x-4 bottom-3 text-center text-xs text-muted">{labels.noCover}</p>
+      </div>
+    );
+  }
   if (cover.kind === "icon") {
     return (
       <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[radial-gradient(80%_90%_at_50%_0%,rgb(82_113_255/0.28),transparent_70%)]">
@@ -66,7 +76,7 @@ export function ProjectCard({ project, labels, variant = "feature", beam = false
         className,
       )}
     >
-      {variant === "feature" ? <Cover project={project} priority={priority} /> : null}
+      {variant === "feature" ? <Cover project={project} labels={labels} priority={priority} /> : null}
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h3 id={titleId} className="text-2xl font-semibold">
@@ -81,6 +91,7 @@ export function ProjectCard({ project, labels, variant = "feature", beam = false
           <StatusBadge status={project.status} label={project.statusLabel} className="relative z-10" />
         </div>
         <p className="max-w-[60ch] text-[0.9375rem] text-muted">{variant === "feature" ? project.tagline : project.summary}</p>
+        {variant === "compact" && project.statusNote ? <p className="max-w-[60ch] text-sm">{project.statusNote}</p> : null}
         <ul className="flex flex-wrap gap-1.5">
           {project.tech.slice(0, variant === "feature" ? 6 : 8).map((tech) => (
             <li key={tech} className="chip">
@@ -95,10 +106,12 @@ export function ProjectCard({ project, labels, variant = "feature", beam = false
               <ArrowUpRight aria-hidden className="size-4" />
             </Link>
           ) : null}
-          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-text" aria-describedby={titleId}>
-            <Code2 aria-hidden className="size-4" />
-            {labels.sourceCode}
-          </a>
+          {project.repo ? (
+            <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-text" aria-describedby={titleId}>
+              <Code2 aria-hidden className="size-4" />
+              {labels.sourceCode}
+            </a>
+          ) : null}
           {project.demo ? (
             <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-text" aria-describedby={titleId}>
               <ExternalLink aria-hidden className="size-4" />

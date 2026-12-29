@@ -9,6 +9,13 @@ import path from "node:path";
 
 const FILE = path.resolve("data/github-snapshot.json");
 const profile = JSON.parse(await fs.readFile(path.resolve("data/profile.json"), "utf8"));
+const projects = JSON.parse(await fs.readFile(path.resolve("data/projects.json"), "utf8"));
+// Only what the site presents: other repositories of the account stay out of the pages.
+const shown = new Set(
+  [...projects.filter((p) => p.visible).map((p) => p.repo), profile.siteRepo]
+    .filter(Boolean)
+    .map((url) => url.replace(/\/+$/, "").split("/").pop().toLowerCase()),
+);
 const user = profile.githubUsername;
 const token = process.env.GITHUB_TOKEN;
 
@@ -40,7 +47,7 @@ try {
     api(`/users/${user}/events/public?per_page=100`).catch(() => []),
   ]);
 
-  const repos = rawRepos.map((r) => ({
+  const repos = rawRepos.filter((r) => shown.has(r.name.toLowerCase())).map((r) => ({
     name: r.name,
     description: r.description,
     url: r.html_url,

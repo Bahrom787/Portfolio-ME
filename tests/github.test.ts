@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activityFromEvents, activitySeries, CACHE_KEY, CACHE_TTL_MS, fetchLive, languageBreakdown, normalizeRepos, readCache, totalStars, writeCache } from "@/lib/github";
+import { activityFromEvents, activitySeries, CACHE_KEY, CACHE_TTL_MS, fetchLive, languageBreakdown, normalizeRepos, onlyShown, readCache, repoNames, totalStars, writeCache } from "@/lib/github";
 
 const rawRepo = (name: string, extra: Record<string, unknown> = {}) => ({
   name,
@@ -39,6 +39,17 @@ describe("normalizeRepos", () => {
   });
 });
 
+describe("repositories on the site", () => {
+  it("reads names from links and skips empty ones", () => {
+    expect(repoNames(["https://github.com/u/One", "", "https://github.com/u/two/", "https://github.com/u/one"])).toEqual(["one", "two"]);
+  });
+
+  it("hides every repository the site does not present", () => {
+    const repos = normalizeRepos([rawRepo("One"), rawRepo("personal-page")]);
+    expect(onlyShown(repos, ["one"]).map((r) => r.name)).toEqual(["One"]);
+  });
+});
+
 describe("languageBreakdown", () => {
   it("counts own repositories only and puts 'no language' last", () => {
     const repos = normalizeRepos([rawRepo("a"), rawRepo("b"), rawRepo("c", { language: "Python" }), rawRepo("d", { language: null }), rawRepo("fork", { fork: true, language: "Go" })]);
@@ -72,37 +83,38 @@ describe("fetchLive", () => {
   it("returns live data when GitHub answers", async () => {
     const result = await fetchLive(
       "u",
+      ["a", "b"],
       async (url) => {
-        if (url.endsWith("/users/u")) return response(200, { public_repos: 2, followers: 1 });
-        if (url.includes("/repos")) return response(200, [rawRepo("a"), rawRepo("b")]);
+        if (url.endsWith("/users/u")) return response(200, { public_repos: 3, followers: 1 });
+        if (url.includes("/repos")) return response(200, [rawRepo("a"), rawRepo("B"), rawRepo("personal-page")]);
         return response(200, [{ created_at: "2026-12-16T00:00:00Z" }]);
       },
       now,
     );
     expect(result.status).toBe("live");
     if (result.status !== "live") return;
-    expect(result.data.publicRepos).toBe(2);
-    expect(result.data.repos).toHaveLength(2);
+    expect(result.data.publicRepos).toBe(3);
+    expect(result.data.repos.map((r) => r.name).sort()).toEqual(["B", "a"]);
     expect(result.data.activity).toEqual({ "2026-12-16": 1 });
     expect(result.data.fetchedAt).toBe("2026-12-17T00:00:00.000Z");
   });
 
   it("reports the rate limit with its reset time", async () => {
-    const result = await fetchLive("u", async () => response(403, {}, { "x-ratelimit-reset": "1800000000" }), now);
+    const result = await fetchLive("u", ["a"], async () => response(403, {}, { "x-ratelimit-reset": "1800000000" }), now);
     expect(result).toEqual({ status: "rate-limited", resetAt: 1800000000000 });
   });
 
   it("reports offline on a network error or a server error", async () => {
     expect(
-      await fetchLive("u", async () => {
+      await fetchLive("u", ["a"], async () => {
         throw new TypeError("Failed to fetch");
       }),
     ).toEqual({ status: "offline" });
-    expect(await fetchLive("u", async () => response(500, {}))).toEqual({ status: "offline" });
+    expect(await fetchLive("u", ["a"], async () => response(500, {}))).toEqual({ status: "offline" });
   });
 
   it("still returns data when only the activity request fails", async () => {
-    const result = await fetchLive("u", async (url) => {
+    const result = await fetchLive("u", ["a"], async (url) => {
       if (url.endsWith("/users/u")) return response(200, { public_repos: 1, followers: 0 });
       if (url.includes("/repos")) return response(200, [rawRepo("a")]);
       throw new TypeError("blocked");

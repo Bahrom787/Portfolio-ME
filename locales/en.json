@@ -3,11 +3,11 @@
     "homeTitle": "Bahrom — Frontend Developer & Creative Coder",
     "homeDescription": "Portfolio of Bahrom, a frontend developer: projects with case studies, tech stack, GitHub activity and contacts.",
     "projectsTitle": "Projects",
-    "projectsDescription": "Projects by Bahrom with source code on GitHub: an anti-fraud system, a desktop browser, a self-development tracker and an encyclopedia.",
+    "projectsDescription": "Projects by Bahrom: a desktop browser, a self-development tracker, an encyclopedia, an anti-fraud system and learning platforms.",
     "blogTitle": "Blog",
     "blogDescription": "Notes on frontend development, artificial intelligence and building my own projects.",
     "cvTitle": "CV",
-    "cvDescription": "CV of Bahrom, frontend developer: skills, projects and education on one printable page.",
+    "cvDescription": "CV of Bahrom, frontend developer: skills, projects and experience on one printable page.",
     "contactTitle": "Contact",
     "contactDescription": "How to reach Bahrom: GitHub and other professional links."
   },
@@ -78,7 +78,7 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Things I designed and built. Every description is taken from the repository, and every number is one I can point to.",
+    "intro": "Things I designed and built. Every description and status is taken from the project's repository.",
     "featured": "Selected work",
     "more": "More projects",
     "filterTech": "Technology",
@@ -95,7 +95,8 @@
     },
     "cover": {
       "artwork": "Project cover, not a screenshot",
-      "icon": "Application icon; screenshots have not been added yet"
+      "icon": "Application icon; screenshots have not been added yet",
+      "none": "No screenshots are published for this project"
     },
     "year": "Year"
   },
@@ -134,12 +135,12 @@
   },
   "github": {
     "title": "GitHub",
-    "intro": "Public data from the official GitHub API. Nothing here is estimated.",
+    "intro": "GitHub activity of the account and the projects shown on this site. Public data from the official GitHub API, nothing is estimated.",
     "repos": "Public repositories",
     "stars": "Stars",
     "followers": "Followers",
     "languages": "Languages",
-    "languagesNote": "Main language of each public repository",
+    "languagesNote": "Main language of the projects on this site",
     "recentRepos": "Recently updated",
     "recentCommits": "Latest public commits",
     "activity": "Public activity",

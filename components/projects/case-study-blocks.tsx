@@ -97,10 +97,12 @@ export function caseStudyComponents(project: Project, locale: Locale, dict: Dict
 
     Links: () => (
       <div className="not-prose flex flex-wrap gap-3">
-        <a href={project.repo} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "outline" })}>
-          <Code2 aria-hidden />
-          {dict.actions.sourceCode}
-        </a>
+        {project.repo ? (
+          <a href={project.repo} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "outline" })}>
+            <Code2 aria-hidden />
+            {dict.actions.sourceCode}
+          </a>
+        ) : null}
         {project.demo ? (
           <a href={project.demo} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "outline" })}>
             <ExternalLink aria-hidden />

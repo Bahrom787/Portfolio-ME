@@ -30,12 +30,14 @@ type Status = "saved" | "loading" | "live" | "rate-limited" | "offline";
 
 interface DashboardProps {
   snapshot: GithubSnapshot;
+  /** Lower-case names of the repositories that may be listed. */
+  shown: string[];
   locale: Locale;
   labels: Dictionary["github"];
   profileUrl: string;
 }
 
-export function GithubDashboard({ snapshot, locale, labels, profileUrl }: DashboardProps) {
+export function GithubDashboard({ snapshot, shown, locale, labels, profileUrl }: DashboardProps) {
   const [data, setData] = useState<GithubSnapshot>(snapshot);
   const [status, setStatus] = useState<Status>("saved");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -55,7 +57,7 @@ export function GithubDashboard({ snapshot, locale, labels, profileUrl }: Dashbo
           }
         }
         setStatus("loading");
-        const result = await fetchLive(snapshot.username, (url, init) => fetch(url, init));
+        const result = await fetchLive(snapshot.username, shown, (url, init) => fetch(url, init));
         if (result.status === "live") {
           writeCache(window.localStorage, result.data, Date.now());
           // Commits come from the build-time snapshot; everything else is replaced by live data.
@@ -68,7 +70,7 @@ export function GithubDashboard({ snapshot, locale, labels, profileUrl }: Dashbo
         busy.current = false;
       }
     },
-    [snapshot.username],
+    [snapshot.username, shown],
   );
 
   // Ask GitHub only when the dashboard is about to be seen.

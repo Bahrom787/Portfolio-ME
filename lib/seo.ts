@@ -12,10 +12,12 @@ interface PageMetaInput {
   description: string;
   image?: string;
   type?: "website" | "article" | "profile";
+  /** false keeps the page out of search engines, e.g. while it has no content. */
+  index?: boolean;
 }
 
 /** Title, description, canonical, hreflang, Open Graph and Twitter card for one page. */
-export function pageMetadata({ locale, path, title, description, image, type = "website" }: PageMetaInput): Metadata {
+export function pageMetadata({ locale, path, title, description, image, type = "website", index = true }: PageMetaInput): Metadata {
   const url = absoluteUrl(localePath(locale, path));
   const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, absoluteUrl(localePath(l, path))]));
   languages["x-default"] = absoluteUrl(localePath(defaultLocale, path));
@@ -24,6 +26,7 @@ export function pageMetadata({ locale, path, title, description, image, type = "
     title,
     description,
     alternates: { canonical: url, languages },
+    ...(index ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type,
       url,
@@ -63,12 +66,12 @@ export function personJsonLd(locale: Locale) {
 export function projectJsonLd(project: Project, locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@type": ["CreativeWork", "SoftwareSourceCode"],
+    "@type": project.repo ? ["CreativeWork", "SoftwareSourceCode"] : "CreativeWork",
     name: project.title,
     headline: pick(project.tagline, locale),
     description: pick(project.summary, locale),
     url: absoluteUrl(localePath(locale, `/projects/${project.slug}`)),
-    codeRepository: project.repo,
+    ...(project.repo ? { codeRepository: project.repo } : {}),
     inLanguage: locale,
     keywords: project.tech.join(", "),
     author: { "@type": "Person", name: profile.fullName || profile.name, url: absoluteUrl(localePath(locale)) },

@@ -112,11 +112,13 @@ export default async function CvPage({ params }: PageProps) {
                 </h3>
                 <p className="mt-1 text-[0.9375rem]">{pick(project.summary, locale)}</p>
                 <p className="mt-1 text-sm text-muted">{project.tech.join(", ")}</p>
-                <p className="mt-1 text-sm">
-                  <a href={project.repo} className="link-underline">
-                    {project.repo.replace(/^https?:\/\//, "")}
-                  </a>
-                </p>
+                {project.repo ? (
+                  <p className="mt-1 text-sm">
+                    <a href={project.repo} className="link-underline">
+                      {project.repo.replace(/^https?:\/\//, "")}
+                    </a>
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

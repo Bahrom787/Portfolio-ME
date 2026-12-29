@@ -41,6 +41,19 @@ export function normalizeRepos(raw: unknown): GithubRepo[] {
     .sort((a, b) => (a.pushedAt < b.pushedAt ? 1 : -1));
 }
 
+/** "https://github.com/user/Repo" → "repo", without empty links and repeats. */
+export function repoNames(urls: string[]): string[] {
+  return [...new Set(urls.map((url) => url.replace(/\/+$/, "").split("/").pop()?.toLowerCase() ?? "").filter(Boolean))];
+}
+
+/**
+ * Keeps the repositories the site presents. A new, personal or unfinished
+ * repository on the account never appears here by itself.
+ */
+export function onlyShown(repos: GithubRepo[], shown: string[]): GithubRepo[] {
+  return repos.filter((repo) => shown.includes(repo.name.toLowerCase()));
+}
+
 /** Public events grouped by day: { "2026-12-17": 4 }. */
 export function activityFromEvents(raw: unknown): Record<string, number> {
   const days: Record<string, number> = {};
@@ -97,7 +110,7 @@ type FetchLike = (url: string, init?: { headers?: Record<string, string> }) => P
 }>;
 
 /** Reads fresh public data. Never throws: every failure becomes a status the UI can explain. */
-export async function fetchLive(username: string, fetchImpl: FetchLike, now: () => Date = () => new Date()): Promise<LiveResult> {
+export async function fetchLive(username: string, shown: string[], fetchImpl: FetchLike, now: () => Date = () => new Date()): Promise<LiveResult> {
   const headers = { Accept: "application/vnd.github+json" };
   const base = "https://api.github.com";
   try {
@@ -113,7 +126,7 @@ export async function fetchLive(username: string, fetchImpl: FetchLike, now: () 
       if (!res.ok) return { status: "offline" };
     }
     const user = (await userRes.json()) as { public_repos?: unknown; followers?: unknown };
-    const repos = normalizeRepos(await reposRes.json());
+    const repos = onlyShown(normalizeRepos(await reposRes.json()), shown);
     if (!repos.length || typeof user.public_repos !== "number") return { status: "offline" };
 
     // Activity is optional: if this call fails the rest is still shown.

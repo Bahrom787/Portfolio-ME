@@ -10,7 +10,7 @@ type PageProps = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const dict = getDictionary(locale);
-  return pageMetadata({ locale, path: "/blog", title: dict.meta.blogTitle, description: dict.meta.blogDescription });
+  return pageMetadata({ locale, path: "/blog", title: dict.meta.blogTitle, description: dict.meta.blogDescription, index: getPosts(locale).length > 0 });
 }
 
 export default async function BlogPage({ params }: PageProps) {

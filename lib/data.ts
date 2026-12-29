@@ -6,6 +6,7 @@ import educationJson from "@/data/education.json";
 import experienceJson from "@/data/experience.json";
 import achievementsJson from "@/data/achievements.json";
 import snapshotJson from "@/data/github-snapshot.json";
+import { repoNames } from "@/lib/github";
 import type {
   AchievementsData,
   GithubSnapshot,
@@ -30,6 +31,9 @@ const allProjects = projectsJson as Project[];
 /** Projects switched on with `"visible": true`, in file order. */
 export const projects: Project[] = allProjects.filter((p) => p.visible);
 export const featuredProjects: Project[] = projects.filter((p) => p.featured);
+
+/** Repositories the GitHub block may show: those of visible projects and this site. */
+export const shownRepos: string[] = repoNames([...projects.map((p) => p.repo), profile.siteRepo]);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
