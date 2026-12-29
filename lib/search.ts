@@ -1,5 +1,5 @@
 import { getPosts } from "@/lib/content";
-import { contactLinks, projects } from "@/lib/data";
+import { contactLinks, education, projects } from "@/lib/data";
 import { localePath, pick, type Dictionary, type Locale } from "@/lib/i18n";
 import type { CopyItem, SearchItem } from "@/types/search";
 
@@ -11,10 +11,10 @@ export function buildSearchItems(locale: Locale, dict: Dictionary): SearchItem[]
     { group: "pages", title: dict.nav.about, href: localePath(locale, "/#about") },
     { group: "pages", title: dict.nav.skills, href: localePath(locale, "/#skills") },
     { group: "pages", title: dict.nav.projects, href: localePath(locale, "/projects") },
-    { group: "pages", title: dict.journey.title, href: localePath(locale, "/#journey") },
+    { group: "pages", title: education.length ? dict.journey.title : dict.journey.experience, href: localePath(locale, "/#journey") },
     { group: "pages", title: dict.nav.achievements, href: localePath(locale, "/#achievements") },
     { group: "pages", title: dict.nav.github, href: localePath(locale, "/#github") },
-    { group: "pages", title: dict.nav.blog, href: localePath(locale, "/blog") },
+    ...(posts.length ? [{ group: "pages" as const, title: dict.nav.blog, href: localePath(locale, "/blog") }] : []),
     { group: "pages", title: dict.nav.cv, href: localePath(locale, "/cv") },
     { group: "pages", title: dict.nav.contact, href: localePath(locale, "/contact") },
   ];

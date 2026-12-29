@@ -18,13 +18,16 @@ export interface Profile {
   interests: Localized[];
   /** Spoken languages, e.g. { name: {en:"English"}, level: {en:"B2"} }. */
   languages: { name: Localized; level: Localized }[];
-  education: Localized;
+  /** null hides the row. */
+  education: Localized | null;
   location: Localized | null;
   /** Path under public/, e.g. "/images/photo.jpg". Empty = no photo shown. */
   photo: string;
   /** Path under public/, e.g. "/documents/cv.pdf". Empty = no download button. */
   cvFile: string;
   githubUsername: string;
+  /** Repository of this site; listed in the GitHub block with the projects. */
+  siteRepo: string;
 }
 
 export interface Socials {
@@ -99,6 +102,7 @@ export interface Project {
   year: number;
   role: Localized | null;
   tech: string[];
+  /** Link to the source code. Empty = no link is shown. */
   repo: string;
   demo: string;
   /** What kind of image the cover is — decides the honest label under it. */

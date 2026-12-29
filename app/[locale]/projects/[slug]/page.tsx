@@ -60,10 +60,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <p className="mt-5 max-w-[30ch] font-display text-2xl leading-snug tracking-tight text-text/70 md:text-3xl">{pick(project.tagline, locale)}</p>
         </div>
         <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-          <a href={project.repo} target="_blank" rel="noopener noreferrer" className={buttonClass()}>
-            <Code2 aria-hidden />
-            {dict.actions.sourceCode}
-          </a>
+          {project.repo ? (
+            <a href={project.repo} target="_blank" rel="noopener noreferrer" className={buttonClass()}>
+              <Code2 aria-hidden />
+              {dict.actions.sourceCode}
+            </a>
+          ) : null}
           {project.demo ? (
             <a href={project.demo} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "secondary" })}>
               <ExternalLink aria-hidden />

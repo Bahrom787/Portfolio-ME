@@ -11,6 +11,7 @@ import profile from "@/data/profile.json";
 import projects from "@/data/projects.json";
 import skills from "@/data/skills.json";
 import socials from "@/data/socials.json";
+import { repoNames } from "@/lib/github";
 
 // These tests are the safety net for hand-edited data files: a typo in
 // data/*.json fails here with a readable message instead of breaking a page.
@@ -32,7 +33,7 @@ const projectSchema = z
     year: z.number().int().min(2000).max(2100),
     role: localized.nullable(),
     tech: z.array(z.string().min(1)).min(1),
-    repo: url,
+    repo: optionalUrl,
     demo: optionalUrl,
     cover: z.object({ kind: z.enum(["screenshot", "artwork", "icon"]), file: z.string().min(1), alt: localized }).strict().nullable(),
     screenshots: z.array(z.object({ file: z.string().min(1), alt: localized, caption: localized.optional() }).strict()),
@@ -95,6 +96,25 @@ describe("data/projects.json", () => {
   });
 });
 
+describe("privacy of the published site", () => {
+  const shown = new Set(repoNames([...projects.filter((p) => p.visible).map((p) => p.repo), profile.siteRepo]));
+
+  it("the GitHub snapshot names only repositories the site presents", () => {
+    for (const repo of snapshot.repos) expect(shown.has(repo.name.toLowerCase()), `${repo.name} is not a project of this site`).toBe(true);
+    for (const commit of snapshot.commits) expect(shown.has(commit.repo.toLowerCase()), `${commit.repo} is not a project of this site`).toBe(true);
+  });
+
+  it("public/projects/ holds only images listed in data/images.json", () => {
+    const known = new Set(
+      Object.entries(images as Record<string, { widths: number[] }>).flatMap(([key, info]) => info.widths.flatMap((w) => [`${key}-${w}.avif`, `${key}-${w}.webp`])),
+    );
+    const root = path.join("public", "projects");
+    for (const slug of fs.readdirSync(root)) {
+      for (const file of fs.readdirSync(path.join(root, slug))) expect(known.has(`${slug}/${file}`), `${slug}/${file} is published but not listed`).toBe(true);
+    }
+  });
+});
+
 describe("other data files", () => {
   it("profile.json is valid", () => {
     z.object({
@@ -109,11 +129,12 @@ describe("other data files", () => {
       goals: localized,
       interests: z.array(localized),
       languages: z.array(z.object({ name: localized, level: localized }).strict()),
-      education: localized,
+      education: localized.nullable(),
       location: localized.nullable(),
       photo: z.string(),
       cvFile: z.string(),
       githubUsername: z.string().min(1),
+      siteRepo: optionalUrl,
     })
       .strict()
       .parse(profile);

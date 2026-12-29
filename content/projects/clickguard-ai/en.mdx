@@ -46,10 +46,6 @@ The React interface (Vite, Recharts, d3-force) is served by the same backend. Cl
 - **Thresholds are settings.** The levels switch at 30 and 50 by default and can be changed in the interface with an instant recount.
 - **Plain CSS in the interface.** Design tokens for both themes live in one stylesheet; effects such as Number Ticker, Border Beam and Spotlight Card are rebuilt in CSS and React without extra libraries.
 
-## Screenshots
-
-<Gallery />
-
 ## Results and testing
 
 Three different things are shown separately here: what the data run produced, what the technical tests check, and what is known about the quality of the classification.
@@ -70,7 +66,3 @@ These are open questions rather than promises:
 - The weights of the signals were chosen by judgement. Ablation shows that each one helps, not that it is optimal.
 - Signals based on log fields were tested only on a synthetic simulation, because stage 1 data has no such fields.
 - Client profiles are built over the whole period. This is batch scoring, not online scoring.
-
-## Links
-
-<Links />

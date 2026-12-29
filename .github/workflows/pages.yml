@@ -44,13 +44,15 @@ jobs:
             echo "NEXT_PUBLIC_SITE_URL=$SITE_URL" >> "$GITHUB_ENV"
             echo "NEXT_PUBLIC_BASE_PATH=" >> "$GITHUB_ENV"
           else
-            echo "NEXT_PUBLIC_SITE_URL=https://$OWNER.github.io/$REPO" >> "$GITHUB_ENV"
+            echo "NEXT_PUBLIC_SITE_URL=https://${OWNER,,}.github.io/$REPO" >> "$GITHUB_ENV"
             echo "NEXT_PUBLIC_BASE_PATH=/$REPO" >> "$GITHUB_ENV"
           fi
       - run: npm run build
         env:
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
           NEXT_PUBLIC_CONTACT_ACCESS_KEY: ${{ vars.CONTACT_ACCESS_KEY }}
+      # Nothing goes online unless the built site passes the same checks as in CI.
+      - run: npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

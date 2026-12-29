@@ -14,6 +14,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "node tests/e2e/smoke.mjs",
+    "screenshots": "node tests/e2e/screenshots.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "github:sync": "node scripts/fetch-github.mjs",
     "images": "node scripts/optimize-images.mjs",

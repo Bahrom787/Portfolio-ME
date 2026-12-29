@@ -32,11 +32,11 @@ function Timeline({ entries, locale, label }: { entries: TimelineEntry[]; locale
 export function Journey({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   if (!experience.length && !education.length) return null;
   return (
-    <Section id="journey" title={dict.journey.title}>
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+    <Section id="journey" title={education.length ? dict.journey.title : dict.journey.experience}>
+      <div className={education.length ? "grid gap-12 lg:grid-cols-2 lg:gap-16" : "max-w-3xl"}>
         {experience.length ? (
           <div data-reveal>
-            <h3 className="mb-6 text-sm text-muted">{dict.journey.experience}</h3>
+            {education.length ? <h3 className="mb-6 text-sm text-muted">{dict.journey.experience}</h3> : null}
             <Timeline entries={experience} locale={locale} label={dict.journey.experience} />
           </div>
         ) : null}

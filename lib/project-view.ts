@@ -7,10 +7,13 @@ import type { Project, ProjectStatus } from "@/types/content";
 export interface ProjectCardData {
   slug: string;
   title: string;
+  /** Up to two capital letters of the title, drawn when there is no cover. */
+  initials: string;
   tagline: string;
   summary: string;
   status: ProjectStatus;
   statusLabel: string;
+  statusNote: string;
   year: number;
   tech: string[];
   repo: string;
@@ -24,10 +27,12 @@ export function toCardData(project: Project, locale: Locale, dict: Dictionary): 
   return {
     slug: project.slug,
     title: project.title,
+    initials: (project.title.match(/\p{Lu}/gu) ?? [project.title[0]]).slice(0, 2).join(""),
     tagline: pick(project.tagline, locale),
     summary: pick(project.summary, locale),
     status: project.status,
     statusLabel: dict.projects.status[project.status],
+    statusNote: pick(project.statusNote, locale),
     year: project.year,
     tech: project.tech,
     repo: project.repo,
@@ -50,6 +55,7 @@ export interface CardLabels {
   viewCaseStudy: string;
   sourceCode: string;
   liveDemo: string;
+  noCover: string;
 }
 
 export function cardLabels(dict: Dictionary): CardLabels {
@@ -57,5 +63,6 @@ export function cardLabels(dict: Dictionary): CardLabels {
     viewCaseStudy: dict.actions.viewCaseStudy,
     sourceCode: dict.actions.sourceCode,
     liveDemo: dict.actions.liveDemo,
+    noCover: dict.projects.cover.none,
   };
 }

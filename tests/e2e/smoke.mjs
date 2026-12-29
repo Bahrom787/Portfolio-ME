@@ -1,44 +1,20 @@
 // End-to-end checks against the built site in out/ (run `npm run build` first):
 //   npm run test:e2e
 // Uses the Chrome that is already installed (set CHROME_PATH to override), so
-// nothing is downloaded. The script serves out/ itself on a free port.
+// nothing is downloaded. The script serves out/ itself on a free port. A build
+// for a sub-folder is served from that sub-folder, exactly like GitHub Pages:
+//   NEXT_PUBLIC_BASE_PATH=/Portfolio-ME npm run build
+//   NEXT_PUBLIC_BASE_PATH=/Portfolio-ME npm run test:e2e
 import fs from "node:fs";
-import http from "node:http";
 import path from "node:path";
 import { chromium } from "playwright-core";
+import { OUT, serveSite } from "./server.mjs";
 
-const OUT = path.resolve("out");
 const LOCALES = ["en", "ru", "uz"];
 const WIDTHS = [375, 390, 768, 1024, 1440, 1920, 2560];
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
+const SAVED_REPO = JSON.parse(fs.readFileSync("data/github-snapshot.json", "utf8")).repos[0].name;
 
-if (!fs.existsSync(path.join(OUT, "en", "index.html"))) {
-  console.error("out/ is missing. Run `npm run build` first.");
-  process.exit(1);
-}
-
-// ------------------------------------------------------------ static server
-function resolveFile(urlPath) {
-  const clean = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
-  const candidates = [clean, path.join(clean, "index.html"), `${clean}.html`];
-  for (const candidate of candidates) {
-    const file = path.join(OUT, candidate);
-    if (file.startsWith(OUT) && fs.existsSync(file) && fs.statSync(file).isFile()) return file;
-  }
-  return null;
-}
-const server = http.createServer((req, res) => {
-  const file = resolveFile(req.url ?? "/");
-  if (!file) {
-    res.writeHead(404, { "Content-Type": MIME[".html"] });
-    res.end(fs.readFileSync(path.join(OUT, "404.html")));
-    return;
-  }
-  res.writeHead(200, { "Content-Type": MIME[path.extname(file)] ?? "application/octet-stream" });
-  fs.createReadStream(file).pipe(res);
-});
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const BASE = `http://127.0.0.1:${server.address().port}`;
+const { base: BASE, prefix: PREFIX, resolveFile, close } = await serveSite();
 
 // ------------------------------------------------------------------ harness
 let passed = 0;
@@ -64,7 +40,7 @@ const browser = await chromium.launch({
 const repo = (name, language, pushed) => ({ name, html_url: `https://github.com/Bahrom787/${name}`, description: null, homepage: null, language, stargazers_count: 1, fork: false, created_at: "2026-01-01T00:00:00Z", pushed_at: pushed });
 const GITHUB = {
   user: { public_repos: 23, followers: 4 },
-  repos: [repo("live-repo-one", "TypeScript", "2026-12-18T10:00:00Z"), repo("live-repo-two", "Python", "2026-12-17T10:00:00Z")],
+  repos: [repo("TEXTIME", "TypeScript", "2026-12-18T10:00:00Z"), repo("Selfdev", "Python", "2026-12-17T10:00:00Z"), repo("personal-page", "HTML", "2026-12-19T10:00:00Z")],
   events: [{ created_at: "2026-12-18T09:00:00Z" }, { created_at: "2026-12-18T10:00:00Z" }, { created_at: "2026-12-16T10:00:00Z" }],
 };
 async function mockGithub(context, mode) {
@@ -104,6 +80,9 @@ const PAGES = LOCALES.flatMap((locale) => PATHS.map((p) => `/${locale}${p}`));
 const internalLinks = new Map(); // href -> page it was found on
 {
   const { context, page, errors } = await newPage();
+  page.on("response", (r) => {
+    if (r.url().startsWith(BASE) && r.status() >= 400) errors.push(`${r.status()}: ${r.url()}`);
+  });
   for (const url of PAGES) {
     await step(`page ${url}`, async () => {
       errors.length = 0;
@@ -122,6 +101,11 @@ const internalLinks = new Map(); // href -> page it was found on
       for (const href of await page.$$eval("a[href]", (links) => links.map((a) => a.getAttribute("href")))) {
         if (href.startsWith("/") && !internalLinks.has(href)) internalLinks.set(href, url);
       }
+      // Pictures below the fold load lazily, so their files are checked by address.
+      const files = await page.$$eval("img[src], source[srcset], link[rel~=icon], link[rel=apple-touch-icon], link[rel=manifest]", (els) =>
+        els.flatMap((el) => [el.getAttribute("src"), el.getAttribute("href"), ...(el.getAttribute("srcset") ?? "").split(",").map((s) => s.trim().split(" ")[0])]).filter(Boolean),
+      );
+      for (const file of new Set(files)) check(`${file} (on ${url}) exists`, resolveFile(file) !== null);
       check(`${url} has no console errors`, errors.length === 0, errors.join(" | "));
     });
   }
@@ -152,6 +136,13 @@ const internalLinks = new Map(); // href -> page it was found on
     check(`link ${href} (on ${source}) exists`, file !== null);
     if (file && hash && file.endsWith(".html")) check(`anchor ${href} (on ${source}) exists`, idsOf(file).has(decodeURIComponent(hash)));
   }
+  // Addresses for search engines: every page of the sitemap was really built.
+  const site = fs.readFileSync(path.join(OUT, "robots.txt"), "utf8").match(/Sitemap: (.+)\/sitemap\.xml/)[1];
+  const listed = [...fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  check("sitemap is not empty", listed.length >= LOCALES.length * 5, `${listed.length} addresses`);
+  for (const address of listed) check(`sitemap address ${address} exists`, address.startsWith(site) && resolveFile(PREFIX + address.slice(site.length)) !== null);
+  const root = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
+  check("the start page has a preview for messengers", root.includes(`property="og:image" content="${site}/og.png"`) && resolveFile(`${PREFIX}/og.png`) !== null);
   check("internal links were collected", internalLinks.size > 30, `${internalLinks.size} links`);
 }
 
@@ -159,14 +150,14 @@ const internalLinks = new Map(); // href -> page it was found on
 await step("root redirect", async () => {
   const { context, page } = await newPage({ locale: "en-US" });
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  check("/ → /en/ by default", new URL(page.url()).pathname === "/en/", page.url());
+  check("/ → /en/ by default", new URL(page.url()).pathname === `${PREFIX}/en/`, page.url());
   await page.evaluate(() => localStorage.setItem("locale", "uz"));
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  check("/ → saved language", new URL(page.url()).pathname === "/uz/", page.url());
+  check("/ → saved language", new URL(page.url()).pathname === `${PREFIX}/uz/`, page.url());
   await context.close();
   const ru = await newPage({ locale: "ru-RU" });
   await ru.page.goto(BASE + "/", { waitUntil: "networkidle" });
-  check("/ → browser language", new URL(ru.page.url()).pathname === "/ru/", ru.page.url());
+  check("/ → browser language", new URL(ru.page.url()).pathname === `${PREFIX}/ru/`, ru.page.url());
   await ru.context.close();
   const missing = await newPage();
   const response = await missing.page.goto(BASE + "/en/no-such-page/");
@@ -291,20 +282,20 @@ await step("project filters", async () => {
 // 7. Screenshot viewer.
 await step("lightbox", async () => {
   const { context, page, errors } = await newPage();
-  await page.goto(BASE + "/en/projects/clickguard-ai/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/en/projects/aether-browser/", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: /^Open full screen/ }).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.waitFor({ state: "visible" });
   check("screenshot opens full screen", await dialog.locator("img").isVisible());
-  check("counter starts at 1", (await dialog.innerText()).includes("1 / 4"));
+  check("counter starts at 1", (await dialog.innerText()).includes("1 / 2"));
   await page.keyboard.press("ArrowRight");
-  check("arrow key shows the next screenshot", (await dialog.innerText()).includes("2 / 4"));
+  check("arrow key shows the next screenshot", (await dialog.innerText()).includes("2 / 2"));
   await dialog.getByRole("button", { name: "Previous" }).click();
-  check("button shows the previous screenshot", (await dialog.innerText()).includes("1 / 4"));
+  check("button shows the previous screenshot", (await dialog.innerText()).includes("1 / 2"));
   await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
   check("Esc closes the viewer", !(await dialog.isVisible()));
-  await page.goto(BASE + "/en/projects/aether-browser/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/en/projects/karate/", { waitUntil: "networkidle" });
   check("a project without screenshots says so", await page.getByText("There are no screenshots of this project yet").isVisible());
   check("no errors in the viewer", errors.length === 0, errors.join(" | "));
   await context.close();
@@ -319,7 +310,9 @@ for (const [mode, expected] of [["ok", "Live from GitHub"], ["limited", "GitHub'
     await section.getByText(expected).waitFor({ state: "visible", timeout: 8000 });
     check(`dashboard (${mode}) explains its state`, true);
     if (mode === "ok") {
-      check("live data replaces the saved copy", await section.getByRole("link", { name: "live-repo-one" }).isVisible());
+      const listed = await section.locator("#gh-recent ~ ul a").allInnerTexts();
+      check("live data replaces the saved copy", listed.join() === "TEXTIME,Selfdev", listed.join());
+      check("a repository that is not on the site stays hidden", !(await section.innerText()).includes("personal-page"));
       check("activity chart appears when there is data", await section.getByRole("heading", { name: "Public activity" }).isVisible());
       check("build-time commits stay", (await section.locator("#gh-commits ~ ul li").count()) > 0);
       const cached = await page.evaluate(() => localStorage.getItem("github-dashboard-v1"));
@@ -330,7 +323,7 @@ for (const [mode, expected] of [["ok", "Live from GitHub"], ["limited", "GitHub'
       await section.getByText("Live from GitHub").waitFor({ state: "visible" });
       check("a second visit uses the cache, not the API", calls === 0, `${calls} calls`);
     } else {
-      check(`saved copy is shown (${mode})`, (await section.getByText("Saved copy", { exact: true }).isVisible()) && (await section.getByRole("link", { name: "AETHER-BROWSER" }).isVisible()));
+      check(`saved copy is shown (${mode})`, (await section.getByText("Saved copy", { exact: true }).isVisible()) && (await section.getByRole("link", { name: SAVED_REPO, exact: true }).first().isVisible()));
     }
     check(`no errors in dashboard (${mode})`, errors.length === 0, errors.join(" | "));
     await context.close();
@@ -352,7 +345,9 @@ await step("contact", async () => {
   } else {
     let posted = null;
     let mode = "ok";
-    await context.route("https://forms.example.test/**", async (route) => {
+    // Every address outside the site is answered here, so a build with the real
+    // form service never sends it a test message.
+    await context.route((url) => !url.href.startsWith(BASE) && url.hostname !== "api.github.com", async (route) => {
       posted = JSON.parse(route.request().postData());
       const headers = { "access-control-allow-origin": "*" };
       if (mode === "network") return route.abort();
@@ -407,7 +402,7 @@ await step("cv and reduced motion", async () => {
 });
 
 await browser.close();
-server.close();
+close();
 
 console.log(`\n${passed} checks passed, ${failures.length} failed (${PAGES.length} pages, ${internalLinks.size} internal links).`);
 if (failures.length) {

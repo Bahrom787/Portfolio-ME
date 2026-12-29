@@ -3,11 +3,11 @@
     "homeTitle": "Bahrom — Frontend dasturchi va kreativ koder",
     "homeDescription": "Frontend dasturchi Bahromning portfoliosi: batafsil tahlilli loyihalar, texnologik stek, GitHub faolligi va kontaktlar.",
     "projectsTitle": "Loyihalar",
-    "projectsDescription": "Bahromning manba kodi GitHub’da ochiq loyihalari: antifrod tizimi, desktop brauzer, oʻz-oʻzini rivojlantirish trekeri va ensiklopediya.",
+    "projectsDescription": "Bahromning loyihalari: desktop brauzer, oʻz-oʻzini rivojlantirish trekeri, ensiklopediya, antifrod tizimi va taʼlim platformalari.",
     "blogTitle": "Blog",
     "blogDescription": "Frontend dasturlash, sunʼiy intellekt va oʻz loyihalarimni yaratish haqida qaydlar.",
     "cvTitle": "Rezyume",
-    "cvDescription": "Frontend dasturchi Bahromning rezyumesi: koʻnikmalar, loyihalar va taʼlim chop etishga qulay bitta sahifada.",
+    "cvDescription": "Frontend dasturchi Bahromning rezyumesi: koʻnikmalar, loyihalar va tajriba chop etishga qulay bitta sahifada.",
     "contactTitle": "Aloqa",
     "contactDescription": "Bahrom bilan qanday bogʻlanish mumkin: GitHub va boshqa professional havolalar."
   },
@@ -78,7 +78,7 @@
   },
   "projects": {
     "title": "Loyihalar",
-    "intro": "Men loyihalagan va yigʻgan ishlar. Har bir tavsif repozitoriydan olingan, har bir raqamni tekshirish mumkin.",
+    "intro": "Men loyihalagan va yigʻgan ishlar. Har bir tavsif va holat loyiha repozitoriysidan olingan.",
     "featured": "Tanlangan ishlar",
     "more": "Boshqa loyihalar",
     "filterTech": "Texnologiya",
@@ -95,7 +95,8 @@
     },
     "cover": {
       "artwork": "Loyiha muqovasi, skrinshot emas",
-      "icon": "Ilova ikonkasi; skrinshotlar hali qoʻshilmagan"
+      "icon": "Ilova ikonkasi; skrinshotlar hali qoʻshilmagan",
+      "none": "Bu loyiha skrinshotlari eʼlon qilinmaydi"
     },
     "year": "Yil"
   },
@@ -134,12 +135,12 @@
   },
   "github": {
     "title": "GitHub",
-    "intro": "Rasmiy GitHub API’dan olingan ochiq maʼlumotlar. Bu yerda taxminiy qiymatlar yoʻq.",
+    "intro": "Akkaunt faolligi va ushbu saytda koʻrsatilgan loyihalar. Rasmiy GitHub API’dan olingan ochiq maʼlumotlar, taxminiy qiymatlar yoʻq.",
     "repos": "Ochiq repozitoriylar",
     "stars": "Yulduzlar",
     "followers": "Obunachilar",
     "languages": "Tillar",
-    "languagesNote": "Har bir ochiq repozitoriyning asosiy tili",
+    "languagesNote": "Ushbu saytdagi loyihalarning asosiy tili",
     "recentRepos": "Yaqinda yangilangan",
     "recentCommits": "Soʻnggi ochiq kommitlar",
     "activity": "Ochiq faollik",

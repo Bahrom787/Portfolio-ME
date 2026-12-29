@@ -18,9 +18,9 @@
     "uz": "Zamonaviy raqamli mahsulotlar, ijodiy interfeyslar va sunʼiy intellektli ilovalar yarataman."
   },
   "bio": {
-    "en": "Frontend developer studying at PROWEB. I build my own applications, explore artificial intelligence and take part in hackathons.",
-    "ru": "Frontend-разработчик, учусь в PROWEB. Разрабатываю собственные приложения, изучаю искусственный интеллект и участвую в хакатонах.",
-    "uz": "PROWEB’da tahsil olayotgan frontend dasturchiman. Oʻz ilovalarimni yarataman, sunʼiy intellektni oʻrganaman va xakatonlarda qatnashaman."
+    "en": "Frontend developer. I build my own applications, explore artificial intelligence and take part in hackathons.",
+    "ru": "Frontend-разработчик. Разрабатываю собственные приложения, изучаю искусственный интеллект и участвую в хакатонах.",
+    "uz": "Frontend dasturchiman. Oʻz ilovalarimni yarataman, sunʼiy intellektni oʻrganaman va xakatonlarda qatnashaman."
   },
   "about": [
     {
@@ -29,9 +29,9 @@
       "uz": "Frontendga kelishimning sababi oddiy: interfeys — gʻoya inson foydalana oladigan narsaga aylanadigan joy. Menga butun yoʻl yoqadi: Figma’dagi maketdan tortib telefonda, klaviaturada va sekin tarmoqda ham yaxshi ishlaydigan komponentgacha."
     },
     {
-      "en": "I learn by building. My projects on GitHub are a desktop browser on Electron, a self-development tracker that works offline, an anti-fraud dashboard made for a hackathon and an encyclopedia on Next.js. Each one taught me a different part of the craft: architecture, testing, performance, content.",
-      "ru": "Я учусь на практике. Мои проекты на GitHub — настольный браузер на Electron, трекер саморазвития, который работает офлайн, антифрод-панель для хакатона и энциклопедия на Next.js. Каждый научил меня отдельной части ремесла: архитектуре, тестированию, производительности, работе с контентом.",
-      "uz": "Men amaliyotda oʻrganaman. GitHub’dagi loyihalarim — Electron’dagi desktop brauzer, oflayn ishlaydigan oʻz-oʻzini rivojlantirish trekeri, xakaton uchun antifrod paneli va Next.js’dagi ensiklopediya. Har biri kasbning alohida qismini oʻrgatdi: arxitektura, testlash, unumdorlik, kontent bilan ishlash."
+      "en": "I learn by building. My projects include a desktop browser on Electron, a self-development tracker that works offline, an anti-fraud dashboard made for a hackathon and an encyclopedia on Next.js. Each one taught me a different part of the craft: architecture, testing, performance, content.",
+      "ru": "Я учусь на практике. Среди моих проектов — настольный браузер на Electron, трекер саморазвития, который работает офлайн, антифрод-панель для хакатона и энциклопедия на Next.js. Каждый научил меня отдельной части ремесла: архитектуре, тестированию, производительности, работе с контентом.",
+      "uz": "Men amaliyotda oʻrganaman. Loyihalarim orasida — Electron’dagi desktop brauzer, oflayn ishlaydigan oʻz-oʻzini rivojlantirish trekeri, xakaton uchun antifrod paneli va Next.js’dagi ensiklopediya. Har biri kasbning alohida qismini oʻrgatdi: arxitektura, testlash, unumdorlik, kontent bilan ishlash."
     },
     {
       "en": "Artificial intelligence interests me as a material for interfaces: local models, AI sidebars, explanations a person can check. I keep trying new tools and keep what makes the product better.",
@@ -52,13 +52,10 @@
     { "en": "Hackathons", "ru": "Хакатоны", "uz": "Xakatonlar" }
   ],
   "languages": [],
-  "education": {
-    "en": "Frontend development, PROWEB",
-    "ru": "Frontend-разработка, PROWEB",
-    "uz": "Frontend dasturlash, PROWEB"
-  },
+  "education": null,
   "location": null,
   "photo": "",
   "cvFile": "",
-  "githubUsername": "Bahrom787"
+  "githubUsername": "Bahrom787",
+  "siteRepo": "https://github.com/Bahrom787/Portfolio-ME"
 }
